@@ -85,6 +85,17 @@
 
 <!-- Smooth page load script -->
 <script src="{{ '/assets/js/page-load.js' | relative_url | bust_file_cache }}"></script>
+<!-- Without JS, page-load.js never reveals the page: show it outright. -->
+<noscript>
+  <style>
+    body > .container[role="main"],
+    #navbar {
+      opacity: 1 !important;
+      filter: none !important;
+    }
+    #navbar { opacity: 0.95 !important; }
+  </style>
+</noscript>
 <!-- Prefetch internal links on hover/touch — navigation uses cached HTML -->
 <script defer src="{{ '/assets/js/prefetch.js' | relative_url | bust_file_cache }}"></script>
 <!-- Page exit animation (intercepts internal link clicks, runs the reverse fade) -->

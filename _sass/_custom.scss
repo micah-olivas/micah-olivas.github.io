@@ -569,48 +569,6 @@ html[data-theme='dark'] .bibliography #fannjiang2022designing .preview {
   filter: invert(1) hue-rotate(180deg);
 }
 
-// Navbar styling - make tabs black/white based on theme
-.navbar-light {
-  .navbar-nav {
-    .nav-link {
-      color: #000000 !important;
-
-      &:hover {
-        color: #000000 !important;
-      }
-    }
-
-    .active > .nav-link {
-      color: #000000 !important;
-      font-weight: bolder !important;
-    }
-  }
-}
-
-html[data-theme='dark'] {
-  .navbar-light {
-    .navbar-nav {
-      .nav-link {
-        color: #FFFFFF !important;
-
-        &:hover {
-          color: #FFFFFF !important;
-        }
-      }
-
-      .active > .nav-link {
-        color: #FFFFFF !important;
-        font-weight: bolder !important;
-      }
-    }
-  }
-}
-
-// Add horizontal line below navbar
-header nav {
-  border-bottom: 1px solid var(--global-divider-color) !important;
-}
-
 // Profile social and email layout - very compact spacing
 .profile .social {
   margin-top: 0.9rem !important;
@@ -1372,14 +1330,18 @@ html[data-theme='dark'] .news table a {
     contain: layout paint; // isolate repaints/layout from the rest of the page
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
 
-    &:hover {
-      background-color: var(--em-surface-strong, var(--em-surface)) !important;
-      border-color: var(--em-divider-strong) !important;
-      box-shadow: none !important;
-      transform: translateY(-1px);
+    // Hover lift only on devices with a real pointer; on touch screens a tap
+    // leaves :hover stuck, so the card would stay raised.
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--em-surface-strong, var(--em-surface)) !important;
+        border-color: var(--em-divider-strong) !important;
+        box-shadow: none !important;
+        transform: translateY(-1px);
 
-      .project-icon {
-        transform: scale(1.03);
+        .project-icon {
+          transform: scale(1.03);
+        }
       }
     }
 
@@ -1463,10 +1425,12 @@ html[data-theme='dark'] .news table a {
         border-radius: 4px !important;
         transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
-        &:hover {
-          color: var(--em-bg) !important;
-          background-color: var(--em-accent) !important;
-          border-color: var(--em-accent) !important;
+        @media (hover: hover) {
+          &:hover {
+            color: var(--em-bg) !important;
+            background-color: var(--em-accent) !important;
+            border-color: var(--em-accent) !important;
+          }
         }
 
         i { font-size: 0.85rem; margin-right: 0.3rem; }
@@ -2066,8 +2030,10 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 
 // --- Respect reduced motion ----------------------------------------------
 @media (prefers-reduced-motion: reduce) {
+  // Transitions only: the page/nav/CV animations each define their own
+  // gentler reduced-motion fade above, which a global animation-duration
+  // override would cancel.
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }
