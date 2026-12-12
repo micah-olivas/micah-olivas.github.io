@@ -36,9 +36,11 @@ module Jekyll
         write_cache(repos) unless production?
       end
 
+      # Rank featured repos by star count (most-starred first). Ties fall back
+      # to most-recently-pushed so ordering stays deterministic across builds.
       featured = repos
         .select { |r| Array(r["topics"]).include?(topic) }
-        .sort_by { |r| -parse_time(r["pushed_at"]) }
+        .sort_by { |r| [-r["stargazers_count"].to_i, -parse_time(r["pushed_at"])] }
 
       site.data["highlighted_projects"] = featured.map do |r|
         slug = r["full_name"]
