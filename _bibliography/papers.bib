@@ -3,18 +3,19 @@
 
 @string{aps = {American Physical Society,}}
 
-@Preprint{olivas2025usortm,
-  title={uSort-M: Scalable isolation of user-defined sequences from diverse pooled libraries},
+@article{olivas2025usortm,
+  title={uSort-M: Scalable Isolation of User-Defined Sequences from Diverse Pooled Libraries},
   author={Olivas*, Micah B. and Almhjell*, Patrick J. and Brixi, Lillian K. and Shanahan, Jack D. and Fordyce, Polly M.},
-  journal={bioRxiv},
+  journal={ACS Synthetic Biology},
   year={2026},
+  doi={10.1021/acssynbio.6c00404},
   selected={true},
   annotation={* denotes equal contributions},
-  url={https://www.biorxiv.org/content/10.64898/2026.01.12.699065},
+  url={https://pubs.acs.org/doi/10.1021/acssynbio.6c00404},
   pdf={olivas2025usortm.pdf},
   code={https://github.com/FordyceLab/usortm},
   website={https://fordycelab.github.io/usortm/},
-  abstract={Advances in high-throughput sequencing and computational protein design are expanding the catalog of known protein sequences far more rapidly than they can be functionally characterized. Functional characterization through biochemical and biophysical assays often requires isolating variants to profile them individually, a process which is often laborious and expensive. To address this, we developed <u>u</u>ser-defined <u>Sort</u>ed <u>M</u>utants (uSort-M), which can rapidly isolate and identify individual variants from widely available pools of genes by leveraging automated cell sorting and long-read sequencing technologies. To develop the uSort-M pipeline, we first parsed a 328-member scanning mutagenesis library of a 300-bp gene. Direct comparison between short-read and long-read sequencing demonstrated that both methods resolve variants with high fidelity, enabling recovery of 96% of desired library members by sorting eight 384-well plates at fivefold lower cost than traditional synthesis. After optimizing for long-read sequencing, we demonstrated uSort-M's generalizability to complex libraries by parsing a sequence- and length-diverse 500-member library, recovering 88% of variants from shallow oversampling (&lt;3-fold). Library recoveries could be accurately predicted by simulating library uniformity, transformation number, sorting efficiency, and per-base error rates, and we extrapolated these simulations to predict the sampling depth needed to process large libraries containing thousands of members. To facilitate adoption, these simulations are packaged alongside data analysis and workflow management tools in an open-source Python toolkit with an interactive dashboard. By implementing standard instrumentation in a generalizable workflow, uSort-M provides an efficient and cost-effective solution for large library generation, thereby removing a key barrier to large-scale protein functional characterization.},
+  abstract={Advances in high-throughput sequencing and computational protein design are expanding the catalog of known protein sequences far more rapidly than they can be functionally characterized, which often requires isolating individual DNA variants prior to a downstream assay. While obtaining large, pooled libraries has become commonplace, "parsing" the genes within these pools to yield physically isolated, sequence-verified constructs has increasingly represented a bottleneck. Here we develop <u>u</u>ser-defined <u>Sort</u>ed <u>M</u>utants (uSort-M) for the rapid and scalable isolation of desired DNA variants from widely available pooled DNA libraries. To demonstrate the uSort-M pipeline, we first parsed a 328-member scanning mutagenesis library of a &sim;100-residue enzyme. Direct comparison between short-read and long-read sequencing demonstrated that both methods resolve variants with high fidelity, enabling recovery of 96% of desired library members by sorting eight 384-well plates at fivefold lower cost than traditional synthesis. We then demonstrated uSort-M's generalizability to complex libraries by parsing a sequence- and length-diverse 500-member library, recovering 88% of variants from shallow oversampling (&lt;4-fold). Simulating each step in the workflow reproduced the observed recovery from measured library and sorting parameters alone, allowing us to predict the sampling depth needed for libraries containing thousands of sequences. To facilitate adoption, we package these simulations alongside data analysis and workflow management tools in an open-source Python toolkit. uSort-M provides a cost-effective and accessible solution to scale parsed library generation and removes a key barrier to large-scale protein functional characterization.},
   preview={usortm-icon.png}
 }
 
