@@ -42,10 +42,26 @@
 
   var startX = null, startY = null, startT = null;
 
+  // True if the touch began inside something that scrolls sideways (a wide
+  // table, a code block, a carousel): that swipe is meant for the element.
+  function inHorizontalScroller(el) {
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        var ox = getComputedStyle(el).overflowX;
+        if (ox === 'auto' || ox === 'scroll') return true;
+      }
+    }
+    return false;
+  }
+
   function onTouchStart(e) {
+    startX = null;
     if (e.touches.length !== 1) return;
+    // Pinch-zoomed in: a sideways swipe is panning the page, not navigating.
+    if (window.visualViewport && window.visualViewport.scale > 1.01) return;
     var t = e.touches[0];
     if (t.clientX < 30 || t.clientX > window.innerWidth - 30) return;
+    if (inHorizontalScroller(e.target)) return;
     startX = t.clientX;
     startY = t.clientY;
     startT = Date.now();

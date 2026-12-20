@@ -1,18 +1,27 @@
 // Page exit animation: mirror of page-load.js, running in reverse on
 // internal link clicks. The browser commits to a new page the instant we
-// call location.href, tearing down the current DOM — so we have to delay
-// navigation until the fade-out keyframe finishes. We preventDefault the
-// link, add body.page-exiting, wait for animationend (with a safety timer
-// in case the frame is dropped), then navigate.
+// call location.href, tearing down the current DOM — so we delay navigation
+// until a short fade-out finishes (with a safety timer in case it doesn't).
+//
+// The fade runs through the Web Animations API, not a CSS class. A class
+// can't win here: page-load.js pins `animation: none` inline on <main> once
+// the entrance settles (to release the compositor layer), and the in-session
+// entrance rule (html.nav-seen body.page-loaded …) out-specifies any simple
+// exit selector — between them the CSS exit never ran, and every click just
+// froze for the fallback delay before cutting to the next page. element.animate()
+// is unaffected by either and sits above CSS animations in the cascade.
 //
 // Navbar is intentionally NOT animated out — matches the "navbar is
 // preserved across in-session navigation" feel from page-load.js
 // (html.nav-seen suppresses its re-entrance).
 
 (function () {
-  var EXIT_MS = 220;       // keep in sync with @keyframes page-unfocus duration
-  var FALLBACK_MS = 360;   // never block navigation longer than this
+  var EXIT_MS = 220;        // fade-out length (page-focus-quick enters in 0.24s)
+  var REDUCED_MS = 100;     // prefers-reduced-motion: quick plain fade
+  var FALLBACK_MS = 360;    // never block navigation longer than this
+  var RECOVER_MS = 4000;    // still here after navigating? (stopped load, odd link)
   var exiting = false;
+  var fade = null;          // the running exit Animation, so it can be cancelled
 
   // Expose for swipe-nav.js (and anything else that programmatically routes
   // to an internal URL) so the exit animation plays for that path too.
@@ -26,15 +35,28 @@
     } catch (err) { return false; }
   }
 
+  // Put the page back as it was: used when the browser restores this page
+  // from the back/forward cache, and when a navigation never unloads us.
+  function restore() {
+    exiting = false;
+    if (fade) { fade.cancel(); fade = null; }
+    document.body.classList.remove('page-exiting');
+    document.body.classList.remove('brand-exiting');
+    var main = document.querySelector('.container[role="main"]');
+    if (main) main.style.willChange = '';
+  }
+
   function exitTo(url) {
-    if (exiting) return;
+    // A second click while the first navigation is still loading: go there
+    // now rather than ignoring it (which made links feel dead on slow loads).
+    if (exiting) { location.href = url; return; }
     exiting = true;
 
     var body = document.body;
     var main = document.querySelector('.container[role="main"]');
 
-    // No main element? Just navigate — nothing to animate.
-    if (!main) { location.href = url; return; }
+    // No main element, or no Web Animations support? Just navigate.
+    if (!main || typeof main.animate !== 'function') { location.href = url; return; }
 
     // Going home? The destination has no navbar-brand, so fade the brand
     // out alongside the main content instead of letting it snap away when
@@ -42,32 +64,45 @@
     if (isHomeUrl(url) && document.querySelector('.navbar-brand')) {
       body.classList.add('brand-exiting');
     }
+    body.classList.add('page-exiting');   // state hook; the fade itself is below
 
-    // Hint the compositor for opacity+filter while the exit runs. Cleared
-    // implicitly when the page unloads.
-    main.style.willChange = 'opacity, filter';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // CV page: plain opacity, no blur — pdf.js canvases make a blur over the
+    // whole multi-page container drop frames (same as its entrance).
+    var blur = !reduce && !document.querySelector('.cv-pages');
+    main.style.willChange = blur ? 'opacity, filter' : 'opacity';
+    fade = main.animate(
+      blur
+        ? [{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(6px)' }]
+        : [{ opacity: 1 }, { opacity: 0 }],
+      {
+        duration: reduce ? REDUCED_MS : EXIT_MS,
+        easing: reduce ? 'linear' : 'cubic-bezier(0.4, 0.0, 1, 1)',
+        fill: 'forwards'
+      }
+    );
 
     var navigated = false;
     function go() {
       if (navigated) return;
       navigated = true;
       location.href = url;
+      // If this page is still showing a while later, the navigation didn't
+      // replace it (the link was a download, or the load was stopped). Don't
+      // leave the content faded out.
+      setTimeout(function () {
+        if (document.visibilityState === 'visible') restore();
+      }, RECOVER_MS);
     }
-
-    function onAnimEnd(e) {
-      if (e.target !== main) return; // ignore descendant animations
-      main.removeEventListener('animationend', onAnimEnd);
-      go();
-    }
-    main.addEventListener('animationend', onAnimEnd);
-
-    // Hard cap — if animationend never fires (background tab, reduced
-    // motion shortening the animation, whatever) we still navigate.
+    fade.finished.then(go, go);
+    // Hard cap — if the animation never finishes (background tab, dropped
+    // frames), still navigate.
     setTimeout(go, FALLBACK_MS);
-
-    // Flip the class in the next frame so the animation starts cleanly.
-    requestAnimationFrame(function () { body.classList.add('page-exiting'); });
   }
+
+  // Files the browser may download or hand to a viewer rather than render as
+  // a page: open them directly, no fade (a download would never unload us).
+  var FILE_RE = /\.(pdf|png|jpe?g|gif|webp|svg|zip|gz|bib|txt|csv|mp4|mp3|docx?|pptx?|xlsx?)$/i;
 
   function shouldIntercept(a, e) {
     if (!a || !a.getAttribute('href')) return false;
@@ -85,6 +120,7 @@
     try { url = new URL(a.href, location.href); } catch (err) { return false; }
     if (url.origin !== location.origin) return false;
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+    if (FILE_RE.test(url.pathname)) return false;
 
     // Same-page hash link: let the browser handle it natively (smooth scroll
     // or jump) — we don't want to fade out the page for an in-page jump.
@@ -107,15 +143,8 @@
     exitTo(a.href);
   });
 
-  // If the browser restores this page from bfcache (user hit back), the
-  // `page-exiting` class is still set and main content would stay invisible.
-  // Reset on pageshow so the page is usable again. Also reset the guard so
-  // future clicks can trigger a new exit.
-  window.addEventListener('pageshow', function () {
-    exiting = false;
-    document.body.classList.remove('page-exiting');
-    document.body.classList.remove('brand-exiting');
-    var main = document.querySelector('.container[role="main"]');
-    if (main) main.style.willChange = '';
-  });
+  // Back/forward cache: the page comes back exactly as we left it — faded
+  // out by the finished (filled) exit animation. Undo it so the page is
+  // usable, and reset the guard so future clicks animate again.
+  window.addEventListener('pageshow', restore);
 })();
