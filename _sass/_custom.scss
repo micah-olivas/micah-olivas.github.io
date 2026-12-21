@@ -50,10 +50,10 @@ body.page-loaded > .container[role="main"] {
 // first-visit cinematic timing — the fade layers on top of the exit
 // fade and network, so the total transition reads as slow. Tighten it
 // for every load after the first: faster fade, softer blur so the
-// keyframe doesn't need to travel as far. Mirrors the exit at 0.22s
+// keyframe doesn't need to travel as far. Pairs with the 0.14s exit
 // so the pair feels balanced.
 html.nav-seen body.page-loaded > .container[role="main"] {
-  animation: page-focus-quick 0.24s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation: page-focus-quick 0.18s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 @keyframes page-focus-quick {

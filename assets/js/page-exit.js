@@ -16,9 +16,9 @@
 // (html.nav-seen suppresses its re-entrance).
 
 (function () {
-  var EXIT_MS = 220;        // fade-out length (page-focus-quick enters in 0.24s)
-  var REDUCED_MS = 100;     // prefers-reduced-motion: quick plain fade
-  var FALLBACK_MS = 360;    // never block navigation longer than this
+  var EXIT_MS = 140;        // fade-out length (page-focus-quick enters in 0.18s)
+  var REDUCED_MS = 80;      // prefers-reduced-motion: quick plain fade
+  var FALLBACK_MS = 240;    // never block navigation longer than this
   var RECOVER_MS = 4000;    // still here after navigating? (stopped load, odd link)
   var exiting = false;
   var fade = null;          // the running exit Animation, so it can be cancelled

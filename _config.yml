@@ -282,7 +282,7 @@ display_categories: ["external-services"] # these categories will be displayed o
 
 scholar:
   last_name: [Olivas]
-  first_name: [Micah, M.]
+  first_name: [Micah, M., Micah B., M. B., M.B.]
 
   style: apa
   locale: en
