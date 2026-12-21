@@ -28,7 +28,11 @@ nav_order: 2
 </div>
 {% endif %}
 
+{% comment %} The page title already says "publications"; only label this
+section when there's a preprints section above it to tell apart. {% endcomment %}
+{% if preprint_count > 0 %}
 <h2 class="pub-section-heading">publications</h2>
+{% endif %}
 
 <div class="publications">
 {% bibliography -q @article || @inproceedings || @incollection || @book || @phdthesis || @mastersthesis %}
