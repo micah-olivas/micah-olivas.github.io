@@ -504,6 +504,18 @@ html[data-theme='dark'] {
 }
 
 /* Dark-mode hint: the CV is a white PDF, so suggest light mode */
+// "Last updated …" line above the CV, date read from the PDF at build time.
+// Scoped to beat the site-wide `p { font-size: 1rem !important }` and
+// `.post article p { text-align: left }` rules.
+.post article p.cv-updated,
+p.cv-updated {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: 0.8rem !important;
+  color: var(--global-text-color-light);
+  font-variant-numeric: tabular-nums;
+}
+
 .cv-dark-note {
   display: none;
   margin: 0 0 0.75rem;
