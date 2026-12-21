@@ -1451,6 +1451,24 @@ html[data-theme='dark'] .highlighted-projects .card {
   text-transform: none !important;
 }
 
+// Project card button row: buttons (GitHub, Website) sit together on the
+// left; the star/watcher counts stay pinned to the right.
+// On narrow cards the counts wrap to their own line rather than squeezing.
+.highlighted-projects .project-links {
+  justify-content: flex-start !important;
+  flex-wrap: wrap;
+  gap: 0.5rem !important;
+  .btn {
+    white-space: nowrap;
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+  }
+  .project-stats {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}
+
 // --- Personal-projects reveal toggle -------------------------------------
 // Shared by the projects page (Bootstrap grid) and the about-page highlighted
 // projects (CSS-grid masonry). The button sits left-aligned in its own row under the grid

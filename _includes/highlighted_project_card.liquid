@@ -19,6 +19,11 @@
       <a href="{{ project.github }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-github"></i> GitHub
       </a>
+      {% if project.website and project.website != '' %}
+        <a href="{{ project.website }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-globe"></i> Website
+        </a>
+      {% endif %}
       {% if project.github_repo %}
         <span class="project-stats" data-repo="{{ project.github_repo }}">
           <span class="project-stat">

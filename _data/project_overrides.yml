@@ -1,7 +1,8 @@
 # Per-repo overrides for the auto-populated highlighted projects.
 # Keyed by GitHub "owner/repo". Any field set here wins over the value pulled
 # from the GitHub API. Common use is `thumbnail:` since GitHub has no
-# equivalent.
+# equivalent. Cards show a Website button when the repo has a Website set on
+# GitHub; override it with `website: <url>`, or hide it with `website: false`.
 #
 # Set `personal: true` to mark a repo as non-work: it is hidden on the about
 # page behind the "Show personal projects" toggle. (A `personal` GitHub topic

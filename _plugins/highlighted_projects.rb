@@ -54,6 +54,9 @@ module Jekyll
           "name" => ov["name"] || r["name"],
           "description" => ov["description"] || r["description"].to_s,
           "github" => r["html_url"],
+          # The repo's "Website" field on GitHub (override with `website:`;
+          # set `website: false` to hide it).
+          "website" => ov.key?("website") ? ov["website"] : r["homepage"].to_s.strip,
           "github_repo" => slug,
           "thumbnail" => ov["thumbnail"],
           "tags" => ov["tags"] || tags,
