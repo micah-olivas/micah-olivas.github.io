@@ -5,12 +5,10 @@ title: cv
 nav: true
 nav_order: 3
 description:
+updated_from: /assets/pdf/CV.pdf
 ---
 
 {% assign cv_url = '/assets/pdf/CV.pdf' | relative_url %}
-
-{% assign cv_updated = '/assets/pdf/CV.pdf' | pdf_date %}
-{% if cv_updated %}<p class="cv-updated">Updated {{ cv_updated | date: '%B %Y' }}</p>{% endif %}
 
 <p class="cv-dark-note">(switch to light mode for a normal-looking page)</p>
 

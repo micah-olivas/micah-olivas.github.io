@@ -10,7 +10,18 @@ layout: default
 
 <div class="post">
   <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
+    {% assign updated = nil %}
+    {% if page.updated_from %}{% assign updated = page.updated_from | pdf_date %}{% endif %}
+    {% if updated %}
+      <!-- Title with a quiet "Updated …" on the same line, date read at build
+           time from the file named by `updated_from` (see _plugins/pdf-date.rb). -->
+      <div class="post-title-row">
+        <h1 class="post-title">{{ page.title }}</h1>
+        <span class="post-updated">Updated {{ updated | date: '%B %Y' }}</span>
+      </div>
+    {% else %}
+      <h1 class="post-title">{{ page.title }}</h1>
+    {% endif %}
     <p class="post-description">{{ page.description }}</p>
   </header>
 

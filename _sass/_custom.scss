@@ -173,6 +173,22 @@ header.post-header .post-title {
   }
 }
 
+// Page title with a quiet "Updated …" note on the same line (CV page).
+header.post-header .post-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header.post-header .post-updated {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  color: var(--global-text-color-light);
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
 // News section styling
 .news {
   h2 {
