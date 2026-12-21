@@ -10,7 +10,7 @@ description:
 {% assign cv_url = '/assets/pdf/CV.pdf' | relative_url %}
 
 {% assign cv_updated = '/assets/pdf/CV.pdf' | pdf_date %}
-{% if cv_updated %}<p class="cv-updated">Last updated {{ cv_updated | date: '%B %-d, %Y' }}</p>{% endif %}
+{% if cv_updated %}<p class="cv-updated">Updated {{ cv_updated | date: '%B %Y' }}</p>{% endif %}
 
 <p class="cv-dark-note">(switch to light mode for a normal-looking page)</p>
 

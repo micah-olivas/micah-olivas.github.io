@@ -509,9 +509,11 @@ html[data-theme='dark'] {
 // `.post article p { text-align: left }` rules.
 .post article p.cv-updated,
 p.cv-updated {
-  margin: 0 0 0.75rem;
-  text-align: center;
-  font-size: 0.8rem !important;
+  margin: -0.25rem 0 0.5rem;
+  text-align: right;
+  font-size: 0.7rem !important;
+  opacity: 0.65;
+  letter-spacing: 0.01em;
   color: var(--global-text-color-light);
   font-variant-numeric: tabular-nums;
 }
