@@ -8,8 +8,7 @@
     {% for project in personal_projects %}{% assign personal_ids = personal_ids | append: "personal-highlighted-" | append: forloop.index | append: " " %}{% endfor %}
 
     <!-- Work + personal share one masonry grid. Personal cards sit inline,
-         hidden until the toggle reveals them, so they fill in right after the
-         work cards; the toggle trails along to whatever the last cell becomes. -->
+         hidden until the toggle (in its own row below) reveals them. -->
     <div class="projects-masonry">
       {% for project in work_projects %}
         {% include highlighted_project_card.liquid %}
@@ -19,22 +18,26 @@
         {% include highlighted_project_card.liquid extra_class="js-personal" id=pid %}
       {% endfor %}
 
-      {% if personal_projects.size > 0 %}
-        <div class="projects-toggle-cell">
-          <button
-            type="button"
-            id="toggle-personal-highlighted"
-            class="projects-toggle"
-            aria-expanded="false"
-            aria-controls="{{ personal_ids | strip }}"
-          >
-            <span class="toggle-label">Show personal</span>
-            <span class="toggle-count">{{ personal_projects.size }}</span>
-            <i class="fa-solid fa-chevron-down toggle-chevron" aria-hidden="true"></i>
-          </button>
-        </div>
-      {% endif %}
     </div>
+
+    {% if personal_projects.size > 0 %}
+    <div class="projects-toggle-row">
+      <button
+        type="button"
+        id="toggle-personal-highlighted"
+        class="projects-toggle"
+        data-personal-toggle
+        data-target=".highlighted-projects .projects-masonry"
+        aria-expanded="false"
+        aria-controls="{{ personal_ids | strip }}"
+      >
+        <span class="toggle-label" data-show="Show personal projects" data-hide="Hide personal projects">Show personal projects</span>
+        <span class="toggle-count">{{ personal_projects.size }}</span>
+        <i class="fa-solid fa-chevron-down toggle-chevron" aria-hidden="true"></i>
+      </button>
+    </div>
+    <script defer src="{{ '/assets/js/personal-toggle.js' | relative_url | bust_file_cache }}"></script>
+    {% endif %}
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
@@ -53,40 +56,6 @@
             .catch(function () {});
         });
 
-        var btn = document.getElementById("toggle-personal-highlighted");
-        var grid = document.querySelector(".highlighted-projects");
-        if (btn && grid) {
-          var label = btn.querySelector(".toggle-label");
-          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          var hideTimer;
-          btn.addEventListener("click", function () {
-            var expanded = btn.getAttribute("aria-expanded") === "true";
-            window.clearTimeout(hideTimer);
-            if (expanded) {
-              btn.setAttribute("aria-expanded", "false");
-              if (label) label.textContent = "Show personal";
-              // fade the cards out, then drop them from the grid once they settle
-              grid.classList.remove("personal-in");
-              if (reduce) {
-                grid.classList.remove("personal-open");
-              } else {
-                hideTimer = window.setTimeout(function () {
-                  if (btn.getAttribute("aria-expanded") === "false") grid.classList.remove("personal-open");
-                }, 500);
-              }
-            } else {
-              btn.setAttribute("aria-expanded", "true");
-              if (label) label.textContent = "Hide personal";
-              // place the cards in the grid (transparent), then fade them in
-              grid.classList.add("personal-open");
-              requestAnimationFrame(function () {
-                requestAnimationFrame(function () {
-                  grid.classList.add("personal-in");
-                });
-              });
-            }
-          });
-        }
       });
     </script>
 
@@ -99,7 +68,7 @@
           opacity: 1 !important;
           transform: none !important;
         }
-        .highlighted-projects .projects-toggle-cell {
+        .highlighted-projects .projects-toggle-row {
           display: none;
         }
       </style>

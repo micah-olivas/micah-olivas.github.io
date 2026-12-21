@@ -1437,20 +1437,13 @@ html[data-theme='dark'] .highlighted-projects .card {
 
 // --- Personal-projects reveal toggle -------------------------------------
 // Shared by the projects page (Bootstrap grid) and the about-page highlighted
-// projects (CSS-grid masonry). The control tucks into the empty trailing cell
-// to the right of the last card, bottom-aligned to its baseline; the hidden
-// set fades + lifts into view on click.
-.projects-toggle-cell {
-  align-self: stretch; // fill the row height in either grid
+// projects (CSS-grid masonry). The button sits left-aligned in its own row under the grid
+// so it stays put when the cards come and go; personal-toggle.js runs the
+// fade (Web Animations) and toggles `personal-open` on the grid.
+.projects-toggle-row {
   display: flex;
-  align-items: flex-end; // sit on the baseline of the last card
-  justify-content: flex-start; // hug the left edge -> just right of that card
-  min-height: 2.5rem;
-
-  @media (max-width: 575.98px) {
-    align-items: center;
-    margin-top: 0.25rem;
-  }
+  justify-content: flex-start;
+  margin-top: 0.9rem;
 }
 
 .projects-toggle {
@@ -1458,28 +1451,33 @@ html[data-theme='dark'] .highlighted-projects .card {
   align-items: center;
   gap: 0.4rem;
   background: none;
-  border: 1px solid transparent; // hairline only surfaces on hover/focus
-  border-radius: 8px;
+  border: 1px solid var(--em-divider);
+  border-radius: 999px;
   color: var(--em-text-muted);
   font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1;
-  padding: 0.4rem 0.65rem;
+  padding: 0.5rem 0.9rem;
+  min-height: 2.25rem; // comfortable tap target
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
     color 0.18s ease,
     border-color 0.18s ease,
     background-color 0.18s ease;
 
-  &:hover,
-  &:focus-visible {
-    color: var(--em-accent);
-    border-color: var(--em-divider);
-    background-color: var(--em-accent-soft);
+  // Hover styling only where hover is real, so it doesn't stick after a tap.
+  @media (hover: hover) {
+    &:hover {
+      color: var(--em-accent);
+      border-color: var(--em-accent);
+      background-color: var(--em-accent-soft);
+    }
   }
   &:focus-visible {
+    color: var(--em-accent);
     outline: 2px solid var(--em-accent);
     outline-offset: 2px;
   }
@@ -1501,54 +1499,29 @@ html[data-theme='dark'] .highlighted-projects .card {
 
   .toggle-chevron {
     font-size: 0.62rem;
-    transition: transform 0.22s ease;
+    transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   &[aria-expanded='true'] .toggle-chevron {
     transform: rotate(180deg);
   }
 }
 
-// Personal cards live inline in the same grid as the work cards and fill in
-// right after them once revealed. They rest out of the flow (display: none)
-// until the toggle opens the set; then they take their grid cells transparent
-// + lifted and fade into place. `personal-open` puts them in the layout;
-// `personal-in` runs the fade — a two-step so display can flip before the
-// transition. The base transition also carries the smooth collapse.
-// Scoped (two-class) so this reliably beats Bootstrap's own `.card { display:
-// flex }` regardless of stylesheet order — a bare `.js-personal` would only tie.
-.projects .js-personal,
-.highlighted-projects .js-personal {
+// Personal cards rest out of the flow until the grid is opened. Two-class
+// selectors so they beat Bootstrap's own `.card { display: flex }` whatever the
+// stylesheet order. Each surface gets its own display back when shown: the
+// projects page wraps cards in a block `.col`, the masonry marks the flex card.
+.personal-grid .js-personal,
+.projects-masonry .js-personal {
   display: none;
 }
-.projects.personal-open .js-personal,
-.highlighted-projects.personal-open .js-personal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-// Restore each surface's own display when shown: the projects page wraps cards
-// in a block `.col`; the masonry marks the flex `.card` itself.
-.projects.personal-open .js-personal {
+.personal-grid.personal-open .js-personal {
   display: block;
 }
-.highlighted-projects.personal-open .js-personal {
+.projects-masonry.personal-open .js-personal {
   display: flex;
-}
-.projects.personal-open.personal-in .js-personal,
-.highlighted-projects.personal-open.personal-in .js-personal {
-  opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projects.personal-open .js-personal,
-  .highlighted-projects.personal-open .js-personal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .projects-toggle .toggle-chevron {
     transition: none;
   }
