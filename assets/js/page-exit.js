@@ -23,10 +23,6 @@
   var exiting = false;
   var fade = null;          // the running exit Animation, so it can be cancelled
 
-  // Expose for swipe-nav.js (and anything else that programmatically routes
-  // to an internal URL) so the exit animation plays for that path too.
-  window.__pageExit = exitTo;
-
   function isHomeUrl(url) {
     try {
       var u = new URL(url, location.href);
