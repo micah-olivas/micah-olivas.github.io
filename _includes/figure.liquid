@@ -71,6 +71,15 @@
       {% if include.zoomable %}
         data-zoomable
       {% endif %}
+      {% if include.zoom_src %}
+        data-zoom-src="{{ include.zoom_src | relative_url }}"
+      {% endif %}
+      {% if include.zoom_still %}
+        data-zoom-still="{{ include.zoom_still | relative_url }}"
+      {% endif %}
+      {% if include.zoom_note %}
+        data-zoom-note="{{ include.zoom_note }}"
+      {% endif %}
       {% if include.loading %}
         loading="{{ include.loading }}"
       {% elsif site.lazy_loading_images %}

@@ -2,13 +2,7 @@
      the enclosing for-loop in highlighted_projects.liquid. -->
 <div class="card {{ include.extra_class }}"{% if include.id %} id="{{ include.id }}"{% endif %}>
   <div class="card-body">
-    <div class="project-content-wrapper">
-      <div class="project-text">
-        <h5 class="card-title">
-          <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
-        </h5>
-        <p class="card-text">{{ project.description }}</p>
-      </div>
+    <div class="project-content-wrapper{% unless project.thumbnail %} no-picture{% endunless %}">
       {% if project.thumbnail %}
         {% if project.thumbnail_dark %}
           <div class="only-light">
@@ -27,6 +21,12 @@
           </div>
         {% endif %}
       {% endif %}
+      <div class="project-text">
+        <h5 class="card-title">
+          <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+        </h5>
+        <p class="card-text">{{ project.description | replace: '-', '‑' }}</p>
+      </div>
     </div>
     <div class="project-links">
       <a href="{{ project.github }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener noreferrer">

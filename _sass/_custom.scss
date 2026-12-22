@@ -255,13 +255,13 @@ a {
 // Shrink profile picture even more on wider screens
 @media (min-width: 992px) {
   .profile {
-    max-width: 28% !important;
+    max-width: 25% !important;
   }
 }
 
 @media (min-width: 1200px) {
   .profile {
-    max-width: 25% !important;
+    max-width: 22% !important;
   }
 }
 
@@ -316,7 +316,7 @@ a {
     figure {
       margin-left: auto !important;
       margin-right: auto !important;
-      max-width: 56% !important; // ~10% smaller than the previous 62% to give the name + intro more breathing room on small screens
+      max-width: 144px !important;
       display: block !important;
     }
 
@@ -515,20 +515,20 @@ a {
 .bibliography .preview {
   border: none !important;
   box-shadow: none !important;
-  max-width: 88px !important;
-  max-height: 88px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
   object-fit: contain !important;
 }
 
 // Per-entry thumbnail sizing: some images have built-in padding, some don't
 .bibliography #olivas2025usortm .preview {
-  max-width: 88px !important;
-  max-height: 88px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
 }
 
 .bibliography #fannjiang2022designing .preview {
-  max-width: 104px !important;
-  max-height: 104px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
 }
 
 // Mobile: let stacked thumbnails grow to ~80% viewport width
@@ -549,18 +549,51 @@ a {
 html[data-theme='dark'] .bibliography .preview.invert-on-dark,
 html[data-theme='dark'] .bibliography .invert-on-dark .preview,
 html[data-theme='dark'] .bibliography #olivas2025usortm .preview,
-html[data-theme='dark'] .bibliography #fannjiang2022designing .preview,
-// The click-to-enlarge copy sits outside .bibliography, so match it by file name.
-html[data-theme='dark'] .medium-zoom-image--opened[src*='usortm_recovery'],
-html[data-theme='dark'] .medium-zoom-image--opened[src*='designing-active-thermostable'] {
+html[data-theme='dark'] .bibliography #fannjiang2022designing .preview {
   filter: invert(1) hue-rotate(180deg);
 }
 
-// Both pictures have see-through edges, so a shadow or rounding shows as a box.
-.medium-zoom-image--opened[src*='usortm_recovery'],
-.medium-zoom-image--opened[src*='designing-active-thermostable'] {
-  box-shadow: none !important;
-  border-radius: 0 !important;
+// Click-to-enlarge view, built by assets/js/zoom.js
+[data-zoomable] {
+  cursor: zoom-in;
+}
+
+.zoom-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2000;
+  cursor: zoom-out;
+}
+
+.zoom-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--global-bg-color);
+  opacity: 0.985;
+}
+
+.zoom-picture {
+  position: absolute;
+  max-width: none;
+  transform-origin: 0 0;
+}
+
+.zoom-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 0.95rem !important;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--em-text-soft);
 }
 
 // Profile social and email layout - very compact spacing
@@ -1121,6 +1154,23 @@ header.post-header .desc {
   border-radius: 6px !important;
 }
 
+// Keep the headshot column, email and icons in step on medium and wide screens
+@media (min-width: 768px) and (max-width: 991px) {
+  .profile {
+    width: 28% !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .profile .email-address {
+    font-size: 0.82rem !important;
+  }
+
+  .profile .social .contact-icons a {
+    margin: 0 0.3rem !important;
+  }
+}
+
 html[data-theme='dark'] .profile img {
   box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35) !important;
 }
@@ -1498,6 +1548,86 @@ html[data-theme='dark'] .highlighted-projects .card {
   }
 }
 
+// Card layout: picture beside the name, description across the full width,
+// buttons and counts on one row, and equal heights within a row of cards.
+.highlighted-projects {
+  .projects-masonry {
+    align-items: stretch;
+
+    > .card .card-body {
+      height: 100% !important;
+      padding: 0.95rem 0.95rem 0.85rem !important;
+    }
+
+    > .card .project-links {
+      margin-top: auto !important;
+      padding-top: 0.7rem !important;
+      gap: 0.35rem !important;
+    }
+  }
+
+  .card .project-content-wrapper {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem 0.75rem;
+    align-items: center;
+    margin-bottom: 0.95rem;
+  }
+
+  // The name and description become grid items of the wrapper
+  .card .project-text {
+    display: contents;
+  }
+
+  .card .project-icon {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  .card .card-title {
+    order: 1;
+    margin: 0 !important;
+  }
+
+  .card .no-picture .card-title {
+    grid-column: 1 / -1;
+  }
+
+  .card .card-text {
+    order: 2;
+    grid-column: 1 / -1;
+  }
+
+  .card .project-links .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0 !important; // the button library adds 6px all round
+    padding: 0.2rem 0.36rem !important;
+    font-size: 0.75rem !important;
+
+    i {
+      margin: 0;
+      font-size: 0.8rem;
+    }
+  }
+
+  .card .project-links .project-stats {
+    gap: 0.42rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  .card .project-links .project-stat {
+    gap: 0.2rem;
+    color: var(--em-text-soft);
+
+    span {
+      min-width: 0 !important;
+      color: inherit;
+    }
+  }
+}
+
 // --- Personal-projects reveal toggle -------------------------------------
 // Shared by the projects page (Bootstrap grid) and the about-page highlighted
 // projects (CSS-grid masonry). The button sits left-aligned in its own row under the grid
@@ -1790,8 +1920,8 @@ body.brand-exiting .navbar.navbar-light .navbar-brand {
   }
 
   .pub-thumb {
-    flex: 0 0 88px;
-    max-width: 88px;
+    flex: 0 0 160px;
+    max-width: 160px;
     margin-top: 0.15rem;
 
     figure {
@@ -1821,7 +1951,7 @@ body.brand-exiting .navbar.navbar-light .navbar-brand {
     .pub-thumb {
       flex: 0 0 auto;
       width: auto;
-      max-width: 112px;
+      max-width: 120px;
     }
 
     .pub-thumb .preview {
@@ -1829,18 +1959,6 @@ body.brand-exiting .navbar.navbar-light .navbar-brand {
       height: auto !important;
       aspect-ratio: 1 / 1;
       object-fit: contain;
-    }
-
-    // Design paper thumbnail has built-in whitespace — give it a touch more
-    #fannjiang2022designing .pub-thumb {
-      width: auto;
-      max-width: 128px;
-    }
-
-    #fannjiang2022designing .pub-thumb .preview {
-      max-width: 128px !important;
-      width: 100% !important;
-      aspect-ratio: 1 / 1;
     }
 
     .pub-thumb:empty {
