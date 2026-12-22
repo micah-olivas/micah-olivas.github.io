@@ -1439,6 +1439,24 @@ html[data-theme='dark'] .news table a {
   }
 }
 
+// Thin outline, drawn over the picture so the 76x76 size stays the same.
+.highlighted-projects .project-icon-outlined {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid #6f97b6;
+    border-radius: 10px;
+    pointer-events: none;
+  }
+}
+
+html[data-theme='dark'] .highlighted-projects .project-icon-outlined::after {
+  border-color: #5f7f9b;
+}
+
 html[data-theme='dark'] .highlighted-projects .card {
   &:hover {
     background-color: var(--em-surface) !important;

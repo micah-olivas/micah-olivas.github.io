@@ -59,6 +59,7 @@ module Jekyll
           "website" => ov.key?("website") ? ov["website"] : r["homepage"].to_s.strip,
           "github_repo" => slug,
           "thumbnail" => ov["thumbnail"],
+          "thumbnail_dark" => ov["thumbnail_dark"],
           "tags" => ov["tags"] || tags,
           "personal" => personal,
         }

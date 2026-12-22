@@ -10,9 +10,22 @@
         <p class="card-text">{{ project.description }}</p>
       </div>
       {% if project.thumbnail %}
-        <div class="project-icon">
-          {% include figure.liquid loading="eager" path=project.thumbnail alt=project.name class="img-fluid" %}
-        </div>
+        {% if project.thumbnail_dark %}
+          <div class="only-light">
+            <div class="project-icon project-icon-outlined">
+              {% include figure.liquid loading="eager" path=project.thumbnail alt=project.name class="img-fluid" %}
+            </div>
+          </div>
+          <div class="only-dark">
+            <div class="project-icon project-icon-outlined">
+              {% include figure.liquid loading="eager" path=project.thumbnail_dark alt=project.name class="img-fluid" %}
+            </div>
+          </div>
+        {% else %}
+          <div class="project-icon">
+            {% include figure.liquid loading="eager" path=project.thumbnail alt=project.name class="img-fluid" %}
+          </div>
+        {% endif %}
       {% endif %}
     </div>
     <div class="project-links">

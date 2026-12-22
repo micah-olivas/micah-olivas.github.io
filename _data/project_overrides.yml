@@ -3,6 +3,8 @@
 # from the GitHub API. Common use is `thumbnail:` since GitHub has no
 # equivalent. Cards show a Website button when the repo has a Website set on
 # GitHub; override it with `website: <url>`, or hide it with `website: false`.
+# Add `thumbnail_dark:` for a separate dark mode picture; those thumbnails also
+# get a thin outline.
 #
 # Set `personal: true` to mark a repo as non-work: it is hidden on the about
 # page behind the "Show personal projects" toggle. (A `personal` GitHub topic
@@ -13,7 +15,8 @@ micah-olivas/beak:
 
 FordyceLab/usortm:
   name: uSort-M
-  thumbnail: assets/img/usortm_thumbnail.png
+  thumbnail: assets/img/usortm_thumbnail.svg
+  thumbnail_dark: assets/img/usortm_thumbnail_dark.svg
 
 micah-olivas/array-print:
   name: ArrayPrint
