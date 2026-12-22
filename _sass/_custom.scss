@@ -548,8 +548,19 @@ a {
 // Opt in per entry via data-invert-dark (set in _sass via entry key).
 html[data-theme='dark'] .bibliography .preview.invert-on-dark,
 html[data-theme='dark'] .bibliography .invert-on-dark .preview,
-html[data-theme='dark'] .bibliography #fannjiang2022designing .preview {
+html[data-theme='dark'] .bibliography #olivas2025usortm .preview,
+html[data-theme='dark'] .bibliography #fannjiang2022designing .preview,
+// The click-to-enlarge copy sits outside .bibliography, so match it by file name.
+html[data-theme='dark'] .medium-zoom-image--opened[src*='usortm_recovery'],
+html[data-theme='dark'] .medium-zoom-image--opened[src*='designing-active-thermostable'] {
   filter: invert(1) hue-rotate(180deg);
+}
+
+// Both pictures have see-through edges, so a shadow or rounding shows as a box.
+.medium-zoom-image--opened[src*='usortm_recovery'],
+.medium-zoom-image--opened[src*='designing-active-thermostable'] {
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
 
 // Profile social and email layout - very compact spacing
