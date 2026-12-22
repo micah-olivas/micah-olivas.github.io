@@ -24,7 +24,7 @@ latest_posts:
   enabled: false
 ---
 
-I'm a biochemist developing high-throughput methods to measure how the sequences of enzymes determine their function.
+I'm a biochemist developing high-throughput methods to measure how the sequences of natural enzymes determine their chemical and physical properties.
 
 <!-- Image: overview of work -->
 
