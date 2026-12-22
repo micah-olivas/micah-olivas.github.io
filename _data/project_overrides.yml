@@ -18,6 +18,10 @@ FordyceLab/usortm:
   thumbnail: assets/img/usortm_thumbnail.svg
   thumbnail_dark: assets/img/usortm_thumbnail_dark.svg
 
+micah-olivas/seqviewer:
+  thumbnail: assets/img/seqviewer_thumbnail.svg
+  thumbnail_dark: assets/img/seqviewer_thumbnail_dark.svg
+
 micah-olivas/array-print:
   name: ArrayPrint
 
