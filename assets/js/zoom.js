@@ -13,6 +13,7 @@
   const TIMING = { duration: 300, easing: "cubic-bezier(0.2, 0, 0.2, 1)" };
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const NOTE_SPACE = 44; // px kept free under the picture for its note
+  const SCROLL_SLACK = 40; // px the page may still drift (a scroll settling) before the picture closes
   let close = null;
 
   // Fetch the stills once the page has settled, so a click never shows a stretched thumbnail.
@@ -98,12 +99,20 @@
     picture.animate([{ transform: asThumbnail() }, { transform: "none" }], timing);
 
     const onKey = (event) => event.key === "Escape" && close();
-    const onScroll = () => close();
+    const startY = scrollY;
+    const startWidth = innerWidth;
+    const onScroll = () => {
+      if (Math.abs(scrollY - startY) > SCROLL_SLACK) close();
+    };
+    // Phones resize the page when their toolbar slides away, so only a new width counts.
+    const onResize = () => {
+      if (innerWidth !== startWidth) close();
+    };
     close = () => {
       close = () => {};
       removeEventListener("keydown", onKey);
       removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      removeEventListener("resize", onResize);
       const closing = Object.assign({ fill: "forwards" }, timing);
       backdrop.animate([{ opacity: 1 }, { opacity: 0 }], closing);
       if (note) note.animate([{ opacity: 1 }, { opacity: 0 }], closing);
@@ -116,7 +125,7 @@
     overlay.addEventListener("click", () => close());
     addEventListener("keydown", onKey);
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    addEventListener("resize", onResize);
   }
 
   document.addEventListener("click", (event) => {
