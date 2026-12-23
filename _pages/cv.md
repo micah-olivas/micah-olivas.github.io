@@ -15,10 +15,13 @@ updated_from: /assets/pdf/CV.pdf
 <div id="cv-pages" class="cv-pages" data-pdf-url="{{ cv_url }}">
   <div class="cv-skeleton" role="status" aria-label="Loading CV"></div>
 </div>
+<noscript><p style="text-align: center"><a href="{{ cv_url }}">Download the CV (PDF)</a></p></noscript>
 
 <script type="module">
-  import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs';
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.worker.min.mjs';
+  // pdf.js is served from this site, and imported dynamically so that a failed
+  // load lands in the catch below (PDF link) instead of leaving the skeleton up.
+  const PDFJS = "{{ '/assets/js/pdfjs-4.7.76' | relative_url }}";
+  let pdfjsLib = null;
 
   const container = document.getElementById('cv-pages');
   const url = container.dataset.pdfUrl;
@@ -59,6 +62,10 @@ updated_from: /assets/pdf/CV.pdf
 
   async function render() {
     const myToken = ++renderToken;
+    if (!pdfjsLib) {
+      pdfjsLib = await import(PDFJS + '/pdf.min.mjs');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + '/pdf.worker.min.mjs';
+    }
     if (!pdfDoc) pdfDoc = await pdfjsLib.getDocument(url).promise;
 
     const containerWidth = container.clientWidth;

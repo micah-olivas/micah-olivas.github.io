@@ -33,7 +33,7 @@ module Jekyll
       repos = use_cache? ? load_cache : nil
       if repos.nil?
         repos = fetch_all_repos(users)
-        write_cache(repos) unless production?
+        write_cache(repos) unless production? || repos.empty?
       end
 
       # Rank featured repos by star count (most-starred first). Ties fall back
@@ -41,6 +41,13 @@ module Jekyll
       featured = repos
         .select { |r| Array(r["topics"]).include?(topic) }
         .sort_by { |r| [-r["stargazers_count"].to_i, -parse_time(r["pushed_at"])] }
+
+      # Never publish an empty projects section: failing here keeps the last
+      # good deploy live, and the next push or daily build tries again.
+      if featured.empty? && production?
+        raise Jekyll::Errors::FatalException,
+          "HighlightedProjects: no '#{topic}' repos found; refusing to deploy without projects"
+      end
 
       site.data["highlighted_projects"] = featured.map do |r|
         slug = r["full_name"]
@@ -99,7 +106,26 @@ module Jekyll
     end
 
     def fetch_all_repos(users)
-      users.flat_map { |u| fetch_user_repos(u) }
+      users.flat_map { |u| fetch_with_retry(u) }
+    end
+
+    # Three tries, then give up: fatal for a production build (a partial list
+    # would silently drop projects from the live site), a warning locally.
+    def fetch_with_retry(user, attempts: 3)
+      tries = 0
+      begin
+        tries += 1
+        fetch_user_repos(user)
+      rescue StandardError => e
+        Jekyll.logger.warn "HighlightedProjects:",
+          "fetch failed for #{user} (try #{tries}/#{attempts}): #{e.class}: #{e.message}"
+        if tries < attempts
+          sleep(production? ? 5 * tries : 1)
+          retry
+        end
+        raise Jekyll::Errors::FatalException, "HighlightedProjects: could not load #{user}'s repos" if production?
+        []
+      end
     end
 
     def fetch_user_repos(user)
@@ -119,9 +145,7 @@ module Jekyll
         end
 
         unless res.is_a?(Net::HTTPSuccess)
-          Jekyll.logger.warn "HighlightedProjects:",
-            "GitHub API #{res.code} for #{user}: #{res.body.to_s[0, 200]}"
-          break
+          raise "GitHub API #{res.code}: #{res.body.to_s[0, 200]}"
         end
 
         page_repos = JSON.parse(res.body)
@@ -131,10 +155,6 @@ module Jekyll
         page += 1
       end
       results
-    rescue StandardError => e
-      Jekyll.logger.warn "HighlightedProjects:",
-        "fetch failed for #{user}: #{e.class}: #{e.message}"
-      []
     end
   end
 end
