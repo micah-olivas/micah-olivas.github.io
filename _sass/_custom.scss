@@ -2158,3 +2158,81 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+// --- About page on phones: whole intro on the first screen ----------------
+// A small centered photo with the name under it and one row of contact icons,
+// tight enough that the bio is readable without scrolling. The name lives in
+// <header> and the photo in <article>, so both wrappers become `contents` and
+// their children share one grid, which lets the photo come first.
+@media (max-width: 576px) {
+  .post.post-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: -1.25rem; // sit closer to the navbar
+
+    > header.post-header,
+    > article,
+    > article > .profile {
+      display: contents !important;
+    }
+
+    > article > * {
+      min-width: 0;
+    }
+    > header > .desc:empty {
+      display: none;
+    }
+
+    > article > .profile > figure {
+      order: -3;
+      width: 84px;
+      max-width: 84px !important;
+      margin: 0 auto !important;
+    }
+
+    > header.post-header .post-title {
+      order: -2;
+      margin: 0.5rem 0 0 !important;
+      text-align: center !important;
+      font-size: 1.55rem !important;
+      line-height: 1.15 !important;
+    }
+
+    // One row of icons. The envelope stands in for the written-out address.
+    > article > .profile > .social {
+      order: -1;
+      margin: 0.2rem 0 0 !important;
+
+      .email-address {
+        display: none;
+      }
+      .contact-icons {
+        display: flex !important;
+        justify-content: center !important;
+        margin: 0 !important;
+        font-size: 1.25rem !important;
+        a,
+        a[href^='mailto'] {
+          display: inline-flex !important;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 34px;
+          margin: 0 !important;
+        }
+      }
+    }
+
+    > article > .clearfix {
+      margin-top: 0.8rem !important;
+      p {
+        font-size: 0.94rem !important;
+        font-weight: 400 !important;
+        line-height: 1.5 !important;
+        margin-bottom: 0.65rem !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    }
+  }
+}
