@@ -10,7 +10,7 @@ updated_from: /assets/pdf/CV.pdf
 
 {% assign cv_url = '/assets/pdf/CV.pdf' | relative_url %}
 
-<p class="cv-dark-note">(switch to light mode for a normal-looking page)</p>
+<p class="cv-dark-note">Switch to light mode for a white page</p>
 
 <div id="cv-pages" class="cv-pages" data-pdf-url="{{ cv_url }}">
   <div class="cv-skeleton" role="status" aria-label="Loading CV"></div>

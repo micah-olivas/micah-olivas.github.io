@@ -92,6 +92,7 @@ let applyTheme = () => {
   }
 
   document.documentElement.setAttribute("data-theme", theme);
+  setBrowserBarColor(theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -122,6 +123,18 @@ let applyTheme = () => {
       background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
     });
   }
+};
+
+// Tint the browser's own bars (e.g. behind the phone's clock) to match the page.
+// Keep in step with --em-bg in _sass/_custom.scss.
+let setBrowserBarColor = (theme) => {
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "theme-color";
+    document.head.appendChild(meta);
+  }
+  meta.content = theme == "dark" ? "#26262a" : "#F8F7F3";
 };
 
 let setHighlight = (theme) => {

@@ -504,14 +504,15 @@ html[data-theme='dark'] {
 }
 
 /* Dark-mode hint: the CV is a white PDF, so suggest light mode */
-.cv-dark-note {
+// Scoped to beat the site-wide `p { font-size: 1rem !important }`.
+.post article p.cv-dark-note {
   display: none;
-  margin: 0 0 0.75rem;
-  text-align: center;
-  font-size: 0.85rem;
+  margin: 0 0 0.6rem !important;
+  text-align: left;
+  font-size: 0.8rem !important;
   color: var(--global-text-color-light);
 }
 
-html[data-theme='dark'] .cv-dark-note {
+html[data-theme='dark'] .post article p.cv-dark-note {
   display: block;
 }
