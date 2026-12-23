@@ -12,8 +12,27 @@ let toggleThemeSetting = () => {
 // Change the theme setting and apply the theme. `animate` should be true only
 // for user-initiated changes (toggle / system pref switch), not the initial
 // page load — animating on load would flash.
+// The site follows the browser's light/dark preference. A tap on the toggle
+// overrides it for this visit only (sessionStorage), and the override is
+// dropped whenever the browser's preference changes, so the site never gets
+// stuck in a mode that disagrees with the browser.
+let OVERRIDE_KEY = "theme-override";
+
+let systemTheme = () =>
+  window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
 let setThemeSetting = (themeSetting, animate = false) => {
-  localStorage.setItem("theme", themeSetting);
+  try {
+    // An override that matches the browser is no override at all.
+    if (themeSetting === "system" || themeSetting === systemTheme()) {
+      sessionStorage.removeItem(OVERRIDE_KEY);
+      themeSetting = "system";
+    } else {
+      sessionStorage.setItem(OVERRIDE_KEY, themeSetting);
+    }
+  } catch (e) {
+    /* storage disabled: the choice just won't carry to the next page */
+  }
 
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
 
@@ -271,8 +290,11 @@ let transTheme = () => {
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
 // "system". Default is "system".
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
+  let themeSetting = null;
+  try {
+    themeSetting = sessionStorage.getItem(OVERRIDE_KEY);
+  } catch (e) {}
+  if (themeSetting != "dark" && themeSetting != "light") {
     themeSetting = "system";
   }
   return themeSetting;
@@ -284,27 +306,19 @@ let determineThemeSetting = () => {
 let determineComputedTheme = () => {
   let themeSetting = determineThemeSetting();
   if (themeSetting == "system") {
-    // Check local time - use dark mode during dark hours (6 PM to 6 AM)
-    const currentHour = new Date().getHours();
-    const isDarkHours = currentHour >= 18 || currentHour < 6;
-
-    if (isDarkHours) {
-      return "dark";
-    }
-
-    // Fallback to system preference during day hours
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
-    }
+    return systemTheme();
   } else {
     return themeSetting;
   }
 };
 
 let initTheme = () => {
+  // Older versions saved the toggle permanently in localStorage, which pinned
+  // returning visitors to one mode regardless of the browser. Drop it.
+  try {
+    localStorage.removeItem("theme");
+  } catch (e) {}
+
   let themeSetting = determineThemeSetting();
 
   setThemeSetting(themeSetting);
@@ -319,7 +333,8 @@ let initTheme = () => {
   });
 
   // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyThemeWithTransition(true);
+  // The browser switched light/dark: follow it, dropping any manual override.
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    setThemeSetting("system", true);
   });
 };
