@@ -28,7 +28,7 @@ I'm a biochemist developing high-throughput methods to measure how the sequences
 
 <!-- Image: overview of work -->
 
-I recently completed my PhD at Stanford University, where I was an [NHGRI F31 fellow](https://reporter.nih.gov/search/bPF1kztkukeMtJJIhyTr_w/project-details/10752370) advised by [Polly Fordyce](http://www.fordycelab.com). There, I designed microfluidic platforms that measure catalysis, binding, and stability across libraries of hundreds of enzyme variants. Because generating such libraries has increasingly become a bottleneck across biology, I developed a general method for isolating and sequence-verifying individual constructs from widely available pooled DNA libraries, often reducing library generation costs more than 10-fold.
+I recently completed my PhD at Stanford as an [NHGRI F31 fellow](https://reporter.nih.gov/search/bPF1kztkukeMtJJIhyTr_w/project-details/10752370) advised by [Polly Fordyce](http://www.fordycelab.com). There, I designed microfluidic platforms that measure catalysis, binding, and stability across hundreds of enzyme variants. I also developed [uSort-M](https://fordycelab.github.io/usortm/), a general method for building gene libraries from pooled DNA, often cutting costs more than 10-fold.
 
 <!-- **Research interests**:
 - assay development for high-throughput measurements of catalysis, binding, and protein stability

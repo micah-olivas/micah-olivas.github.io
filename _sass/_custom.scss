@@ -280,7 +280,7 @@ a {
   // About-page intro paragraphs: left-aligned reads cleanest at narrow column widths.
   // Slightly larger type and a right-side inset so the block doesn't run
   // all the way to the screen edge.
-  .post.post-about article > .clearfix p {
+  .post.post-about article .clearfix p {
     text-align: left;
     hyphens: none;
     -webkit-hyphens: none;
@@ -2159,80 +2159,148 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   }
 }
 
-// --- About page on phones: whole intro on the first screen ----------------
-// A small centered photo with the name under it and one row of contact icons,
-// tight enough that the bio is readable without scrolling. The name lives in
-// <header> and the photo in <article>, so both wrappers become `contents` and
-// their children share one grid, which lets the photo come first.
-@media (max-width: 576px) {
-  .post.post-about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: -1.25rem; // sit closer to the navbar
+// --- Profile card (about page) --------------------------------------------
+// Photo, name and links in one tinted card. Desktop: beside the bio. Phones:
+// a compact strip above it, so the whole intro fits on the first screen.
+.about-intro {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  column-gap: 2.25rem;
+  align-items: start;
+  margin-top: 1rem;
 
-    > header.post-header,
-    > article,
-    > article > .profile {
-      display: contents !important;
+  > .clearfix > p:last-of-type {
+    margin-bottom: 0;
+  }
+}
+
+.profile-card {
+  padding: 1.1rem 1rem 0.95rem;
+  background-color: var(--em-surface);
+  border: 1px solid var(--em-divider);
+  border-radius: 12px;
+  text-align: center;
+
+  figure {
+    width: 144px;
+    margin: 0 auto 0.8rem !important;
+  }
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 10px !important;
+  }
+}
+
+.profile-card-name {
+  margin: 0 !important;
+  font-size: 1.4rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em;
+}
+
+.profile-card p.profile-card-role {
+  margin: 0.15rem 0 0 !important;
+  color: var(--em-text-soft);
+  font-size: 0.9rem !important;
+  text-align: center;
+}
+
+// (.post article prefix: outranks the site-wide accent color for links)
+.post article .profile-card-links {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: var(--em-text-soft) !important;
+    border-radius: 8px;
+    transition: color 0.18s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--em-accent) !important;
+      }
     }
-
-    > article > * {
-      min-width: 0;
-    }
-    > header > .desc:empty {
-      display: none;
-    }
-
-    > article > .profile > figure {
-      order: -3;
-      width: 84px;
-      max-width: 84px !important;
-      margin: 0 auto !important;
-    }
-
-    > header.post-header .post-title {
-      order: -2;
-      margin: 0.5rem 0 0 !important;
-      text-align: center !important;
-      font-size: 1.55rem !important;
-      line-height: 1.15 !important;
-    }
-
-    // One row of icons. The envelope stands in for the written-out address.
-    > article > .profile > .social {
-      order: -1;
-      margin: 0.2rem 0 0 !important;
-
-      .email-address {
+    // The address is written out below on wider screens.
+    @media (min-width: 701px) {
+      &[href^='mailto'] {
         display: none;
       }
-      .contact-icons {
-        display: flex !important;
-        justify-content: center !important;
-        margin: 0 !important;
-        font-size: 1.25rem !important;
-        a,
-        a[href^='mailto'] {
-          display: inline-flex !important;
-          align-items: center;
-          justify-content: center;
-          width: 44px;
-          height: 34px;
-          margin: 0 !important;
-        }
-      }
     }
+  }
+}
 
-    > article > .clearfix {
-      margin-top: 0.8rem !important;
-      p {
-        font-size: 0.94rem !important;
-        font-weight: 400 !important;
-        line-height: 1.5 !important;
-        margin-bottom: 0.65rem !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-      }
+.post article a.profile-card-email {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--em-text-soft) !important;
+  font-size: 0.78rem;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--em-accent) !important;
     }
+  }
+}
+
+@media (max-width: 700px) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+    margin-top: -0.75rem;
+
+    > .clearfix p {
+      margin-bottom: 0.65rem !important;
+      padding: 0 !important;
+    }
+  }
+
+  .profile-card {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.75rem;
+    text-align: left;
+
+    figure {
+      flex: none;
+      width: 80px;
+      margin: 0 !important;
+    }
+    p.profile-card-role {
+      text-align: left;
+    }
+  }
+
+  .post article .profile-card-links {
+    justify-content: flex-start;
+    margin: 0.2rem 0 0 -0.5rem;
+
+    a {
+      width: 40px;
+      height: 36px;
+    }
+  }
+
+  // The envelope icon covers it here.
+  .post article a.profile-card-email {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .post.post-about article > .about-intro > .clearfix p {
+    font-size: 0.94rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    padding: 0 !important;
   }
 }
