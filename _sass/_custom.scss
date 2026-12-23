@@ -2182,7 +2182,7 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   text-align: center;
 
   figure {
-    width: 144px;
+    width: 160px; // same width as the text block below
     margin: 0 auto 0.8rem !important;
   }
   img {
@@ -2192,9 +2192,17 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   }
 }
 
+// Name, email and icons share one width, set by the email: the name is sized to
+// match it and the icons spread across it, so both edges line up.
+.profile-card-text {
+  width: fit-content;
+  margin: 0 auto;
+}
+
 .profile-card-name {
   margin: 0 !important;
-  font-size: 1.4rem !important;
+  white-space: nowrap;
+  font-size: 1.65rem !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
   letter-spacing: -0.015em;
@@ -2210,8 +2218,8 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 // (.post article prefix: outranks the site-wide accent color for links)
 .post article .profile-card-links {
   display: flex;
-  justify-content: center;
-  margin-top: 0.5rem;
+  justify-content: space-between;
+  margin: 0.35rem -6px 0; // icon edges, not their tap areas, meet the margins
 
   svg {
     width: 22px;
@@ -2227,7 +2235,7 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
+    width: 34px; // 22px icon + 6px each side
     height: 34px;
     color: var(--em-text-soft) !important;
     border-radius: 8px;
@@ -2243,15 +2251,16 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 
 // Written-out address in a soft blue pill, between the name and the icons.
 .post article a.profile-card-email {
-  display: inline-block;
+  display: block;
   margin-top: 0.4rem;
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.45rem;
   color: var(--em-accent) !important;
   background-color: var(--em-accent-soft);
   border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.4;
+  text-align: center;
   text-decoration: none;
 
   @media (hover: hover) {
@@ -2300,12 +2309,14 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
     }
   }
 
+  .profile-card-text {
+    margin: 0;
+  }
+
   .post article .profile-card-links {
-    justify-content: flex-start;
-    margin: 0.1rem 0 -0.35rem -0.4rem; // first icon lines up with the name
+    margin: 0.15rem -6px -0.35rem;
 
     a {
-      width: 35px;
       height: 36px;
     }
   }
@@ -2313,7 +2324,6 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   .post article a.profile-card-email {
     margin-top: 0.25rem;
     padding: 0.15rem 0.45rem;
-    font-size: 0.85rem;
   }
 }
 
