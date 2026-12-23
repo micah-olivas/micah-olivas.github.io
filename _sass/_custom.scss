@@ -1724,8 +1724,9 @@ html[data-theme='dark'] .highlighted-projects .card {
 header nav {
   border-bottom: 1px solid var(--em-divider) !important;
   background-color: var(--em-bg) !important;
-  backdrop-filter: saturate(140%) blur(8px);
-  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  // No backdrop-filter here: iPhone Safari colors the strip behind the clock from
+  // this bar, but when the bar has one it can't settle on a color and keeps the
+  // previous one, so the strip stayed white in dark mode (and vice versa).
 }
 
 // Skip the 300ms theme cross-fade on the navbar — backdrop-filter on a

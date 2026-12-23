@@ -24,11 +24,11 @@ latest_posts:
   enabled: false
 ---
 
-I'm a biochemist developing high-throughput methods to measure how the sequences of natural enzymes determine their chemical and physical properties.
+I'm a biochemist developing high-throughput methods to study how protein sequence determines function.
 
 <!-- Image: overview of work -->
 
-I recently completed my PhD at Stanford as an [NHGRI F31 fellow](https://reporter.nih.gov/search/bPF1kztkukeMtJJIhyTr_w/project-details/10752370) advised by [Polly Fordyce](http://www.fordycelab.com){: .link-person}. There, I designed microfluidic platforms that measure catalysis, binding, and stability across [hundreds of enzyme variants](#fannjiang2022designing){: .link-work}. I also developed [uSort-M](#olivas2025usortm){: .link-work}, a general method for building gene libraries from pooled DNA, often cutting costs more than 10-fold.
+I recently completed my PhD at Stanford as an [NHGRI F31 fellow](https://reporter.nih.gov/search/bPF1kztkukeMtJJIhyTr_w/project-details/10752370) advised by [Polly Fordyce](http://www.fordycelab.com){: .link-person}. There, I designed microfluidic platforms that measure catalysis, binding, and stability across [hundreds of protein variants](#fannjiang2022designing){: .link-work}. I also developed [uSort-M](#olivas2025usortm){: .link-work}, a general method for building gene libraries from pooled DNA, often cutting costs more than 10-fold.
 
 <!-- **Research interests**:
 - assay development for high-throughput measurements of catalysis, binding, and protein stability

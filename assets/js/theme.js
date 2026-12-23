@@ -49,8 +49,8 @@ let applyThemeWithTransition = (animate) => {
   let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // iPhone Safari paints the strip behind the clock from the fixed navbar's
-  // color. A view transition covers the page with a snapshot of the old theme,
-  // and Safari keeps that old color, so touch devices switch without the fade.
+  // color. Touch devices switch without the fade, which would cover the navbar
+  // with a snapshot of the old theme while Safari is reading it.
   let touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   if (!animate || reduceMotion) {
