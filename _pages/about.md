@@ -24,7 +24,7 @@ latest_posts:
   enabled: false
 ---
 
-I'm a biochemist developing high-throughput methods to measure how the sequences of natural proteins determine their function.
+I'm a biochemist developing high-throughput methods to study how the sequences of natural proteins determine their function.
 
 <!-- Image: overview of work -->
 
