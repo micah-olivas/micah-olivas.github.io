@@ -2193,7 +2193,8 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 }
 
 // Name, email and icons share one width, set by the email: the name is sized to
-// match it and the icons spread across it, so both edges line up.
+// match it. On phones, where the card is left-aligned, the icons spread across it
+// too so both edges line up; on wider screens they group in the center.
 .profile-card-text {
   width: fit-content;
   margin: 0 auto;
@@ -2218,8 +2219,8 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 // (.post article prefix: outranks the site-wide accent color for links)
 .post article .profile-card-links {
   display: flex;
-  justify-content: space-between;
-  margin: 0.35rem -6px 0; // icon edges, not their tap areas, meet the margins
+  justify-content: center;
+  margin-top: 0.35rem;
 
   svg {
     width: 22px;
@@ -2314,7 +2315,8 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   }
 
   .post article .profile-card-links {
-    margin: 0.15rem -6px -0.35rem;
+    justify-content: space-between;
+    margin: 0.15rem -6px -0.35rem; // icon edges, not their tap areas, meet the margins
 
     a {
       height: 36px;
