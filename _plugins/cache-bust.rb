@@ -20,8 +20,11 @@ module Jekyll
       private
 
       def directory_files_content
-        target_path = File.join(directory, '**', '*')
-        Dir[target_path].map{|f| File.read(f) unless File.directory?(f) }.join
+        files = Array(directory).flat_map { |d| Dir[File.join(d, '**', '*')] }.select { |f| File.file?(f) }.sort
+        # An empty list would give every build the same hash, so browsers would
+        # keep a stale stylesheet after each deploy. Fail instead.
+        raise "bust_css_cache: no files found in #{Array(directory).join(', ')}" if files.empty?
+        files.map { |f| File.binread(f) }.join
       end
 
       def file_content
@@ -43,7 +46,7 @@ module Jekyll
     end
 
     def bust_css_cache(file_name)
-      CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+      CacheDigester.new(file_name: file_name, directory: ['_sass', 'assets/css']).digest!
     end
   end
 end
