@@ -32,7 +32,10 @@ layout: default
         </header>
       {% endif %}
 
-      <div class="clearfix">{{ content }}</div>
+      <div class="clearfix">
+        <h2 class="about-heading">{{ page.title }}</h2>
+        {{ content }}
+      </div>
     </div>
     <script defer src="{{ '/assets/js/jump-links.js' | relative_url | bust_file_cache }}"></script>
 

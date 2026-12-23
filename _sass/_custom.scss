@@ -2174,6 +2174,13 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   }
 }
 
+// Same look as the news/papers/projects headings, minus their top spacing.
+.post article .about-intro h2.about-heading {
+  margin: 0 0 0.5rem !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
 .profile-card {
   padding: 1.1rem 1rem 0.95rem;
   background-color: var(--em-surface);
@@ -2294,8 +2301,8 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
     // At this size the full photo leaves the face tiny, so crop in slightly.
     figure {
       flex: none;
-      width: 80px;
-      height: 80px;
+      width: 100px;
+      height: 100px;
       margin: 0 !important;
       border-radius: 10px;
       overflow: hidden;
@@ -2316,16 +2323,30 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 
   .post article .profile-card-links {
     justify-content: space-between;
-    margin: 0.15rem -6px -0.35rem; // icon edges, not their tap areas, meet the margins
+    margin: 0 -10px -0.6rem; // icon edges, not their tap areas, meet the margins
 
+    // 44px tap targets around 24px icons
     a {
-      height: 36px;
+      width: 44px;
+      height: 44px;
+    }
+    svg {
+      width: 24px;
+      height: 24px;
     }
   }
 
   .post article a.profile-card-email {
-    margin-top: 0.25rem;
-    padding: 0.15rem 0.45rem;
+    position: relative;
+    margin-top: 0.3rem;
+    padding: 0.25rem 0.45rem;
+
+    // Taller tap area than the pill itself
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -12px 0 0;
+    }
   }
 }
 
@@ -2396,4 +2417,9 @@ html[data-theme] .bibliography .author a {
   color: var(--link-person) !important;
   border-bottom-color: currentColor !important;
   text-decoration-color: currentColor !important;
+}
+
+// The canvas behind everything, which phones show past the edges of the page.
+html {
+  background-color: var(--em-bg);
 }

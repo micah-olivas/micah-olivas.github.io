@@ -48,8 +48,16 @@ let setThemeSetting = (themeSetting, animate = false) => {
 let applyThemeWithTransition = (animate) => {
   let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // iPhone Safari paints the strip behind the clock from the fixed navbar's
+  // color. A view transition covers the page with a snapshot of the old theme,
+  // and Safari keeps that old color, so touch devices switch without the fade.
+  let touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
   if (!animate || reduceMotion) {
     applyTheme();
+  } else if (touch) {
+    applyTheme();
+    resampleBrowserBar();
   } else if (document.startViewTransition) {
     document.startViewTransition(() => applyTheme());
   } else {
@@ -123,6 +131,18 @@ let applyTheme = () => {
       background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
     });
   }
+};
+
+// Move the fixed navbar by a hair for a moment, so Safari looks at its color again.
+let resampleBrowserBar = () => {
+  let nav = document.getElementById("navbar");
+  if (!nav) return;
+  requestAnimationFrame(() => {
+    nav.style.top = "-1px";
+    setTimeout(() => {
+      nav.style.top = "";
+    }, 60);
+  });
 };
 
 // Tint the browser's own bars (e.g. behind the phone's clock) to match the page.
