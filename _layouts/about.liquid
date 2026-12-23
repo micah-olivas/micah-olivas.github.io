@@ -34,6 +34,7 @@ layout: default
 
       <div class="clearfix">{{ content }}</div>
     </div>
+    <script defer src="{{ '/assets/js/jump-links.js' | relative_url | bust_file_cache }}"></script>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}

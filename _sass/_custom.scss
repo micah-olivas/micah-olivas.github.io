@@ -2304,3 +2304,36 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
     padding: 0 !important;
   }
 }
+
+// Targets of the bio's in-page links (jump-links.js scrolls and highlights).
+.pub-entry {
+  scroll-margin-top: 80px; // clear the fixed navbar when JS isn't available
+
+  &:focus {
+    outline: none; // only focused by a jump, which has its own highlight
+  }
+}
+
+// --- Link colors by meaning ------------------------------------------------
+// Muted siblings of the accent blue: teal for my own work further down the
+// page, plum for people. Everything else keeps the accent. In markdown:
+//   [Name](url){: .link-person}   [paper](#bibkey){: .link-work}
+:root {
+  --link-work: #1f766b;
+  --link-work-soft: rgba(31, 118, 107, 0.1);
+  --link-person: #85508c;
+}
+html[data-theme='dark'] {
+  --link-work: #8fcfc1;
+  --link-work-soft: rgba(143, 207, 193, 0.13);
+  --link-person: #d3abd9;
+}
+html[data-theme] .about-intro a.link-work {
+  color: var(--link-work) !important;
+}
+html[data-theme] .about-intro a.link-person,
+html[data-theme] .bibliography .author a {
+  color: var(--link-person) !important;
+  border-bottom-color: currentColor !important;
+  text-decoration-color: currentColor !important;
+}
