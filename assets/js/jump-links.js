@@ -21,15 +21,16 @@
     })(start);
   }
 
+  // The highlight itself is CSS (.jump-flash in _custom.scss).
   function flash(el) {
-    if (typeof el.animate !== 'function') return;
-    var soft = getComputedStyle(document.documentElement).getPropertyValue('--link-work-soft').trim();
-    var on = { backgroundColor: soft, boxShadow: '0 0 0 6px ' + soft, borderRadius: '4px' };
-    var off = { backgroundColor: 'transparent', boxShadow: '0 0 0 6px transparent', borderRadius: '4px' };
-    el.animate(
-      [off, Object.assign({ offset: 0.15 }, on), Object.assign({ offset: 0.45 }, on), off],
-      { duration: 1500, easing: 'ease-in-out' }
-    );
+    el.classList.remove('jump-flash');
+    void el.offsetWidth; // restart it if it's already running
+    el.classList.add('jump-flash');
+    el.addEventListener('animationend', function done(e) {
+      if (e.animationName !== 'jump-flash') return;
+      el.removeEventListener('animationend', done);
+      el.classList.remove('jump-flash');
+    });
   }
 
   intro.addEventListener('click', function (e) {
