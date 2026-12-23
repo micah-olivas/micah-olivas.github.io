@@ -25,8 +25,8 @@ layout: default
             </h1>
             {% if page.subtitle %}<p class="profile-card-role">{{ page.subtitle }}</p>{% endif %}
             {% if page.social %}
-              <div class="profile-card-links">{% include profile_links.liquid %}</div>
               <a class="profile-card-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+              <div class="profile-card-links">{% include profile_links.liquid %}</div>
             {% endif %}
           </div>
         </header>

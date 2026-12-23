@@ -2238,24 +2238,26 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
         color: var(--em-accent) !important;
       }
     }
-    // The address is written out below on wider screens.
-    @media (min-width: 701px) {
-      &[href^='mailto'] {
-        display: none;
-      }
-    }
   }
 }
 
+// Written-out address in a soft blue pill, between the name and the icons.
 .post article a.profile-card-email {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--em-text-soft) !important;
-  font-size: 0.78rem;
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  color: var(--em-accent) !important;
+  background-color: var(--em-accent-soft);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
 
   @media (hover: hover) {
     &:hover {
-      color: var(--em-accent) !important;
+      background-color: var(--em-accent-soft);
+      text-decoration: underline;
     }
   }
 }
@@ -2279,7 +2281,7 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
     padding: 0.75rem;
     text-align: left;
 
-    // At this size the full photo leaves the face tiny, so crop in on it.
+    // At this size the full photo leaves the face tiny, so crop in slightly.
     figure {
       flex: none;
       width: 80px;
@@ -2289,8 +2291,8 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
       overflow: hidden;
     }
     img {
-      transform: scale(1.32);
-      transform-origin: 56% 30%;
+      transform: scale(1.14);
+      transform-origin: 46% 7%; // puts the face at the center of the frame
       box-shadow: none !important;
     }
     p.profile-card-role {
@@ -2300,17 +2302,18 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 
   .post article .profile-card-links {
     justify-content: flex-start;
-    margin: 0.2rem 0 0 -0.4rem; // first icon lines up with the name
+    margin: 0.1rem 0 -0.35rem -0.4rem; // first icon lines up with the name
 
     a {
       width: 35px;
-      height: 38px;
+      height: 36px;
     }
   }
 
-  // The envelope icon covers it here.
   .post article a.profile-card-email {
-    display: none;
+    margin-top: 0.25rem;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.85rem;
   }
 }
 
