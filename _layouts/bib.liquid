@@ -142,7 +142,12 @@
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
-      {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
+      {% comment %} Journal volume (issue), pages: whichever of them the entry has. {% endcomment %}
+      {% capture entrytype -%}
+        <em>{{ entry.journal }}</em>
+        {%- if entry.volume %} {{ entry.volume }}{% if entry.number %} ({{ entry.number }}){% endif %}{% endif -%}
+        {%- if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif -%}
+      {%- endcapture %}
     {% elsif entry.type == 'preprint' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
