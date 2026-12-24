@@ -66,8 +66,12 @@ html.nav-seen body.fixed-top-nav {
 }
 
 // Where the browser can, it keeps the old page up until the new one is ready, so
-// there's no blank moment. The old page then fades away on top while the new
-// one's content fades in underneath (page-arrive); the navbar just stays put.
+// there's no blank wait. The two then take turns: the old page fades out, and
+// only after that does the new content fade in (html.page-blend, set in
+// head.liquid), so they're never on screen together. The navbar stays put.
+html.page-blend body > .container[role="main"] {
+  animation: page-arrive 0.24s ease-out 0.12s backwards !important;
+}
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -77,7 +81,7 @@ html.nav-seen body.fixed-top-nav {
 html:active-view-transition-type(page)::view-transition-old(root) {
   z-index: 1;
   mix-blend-mode: normal;
-  animation: page-leave 0.16s ease-out both;
+  animation: page-leave 0.09s linear both;
 }
 html:active-view-transition-type(page)::view-transition-new(root) {
   mix-blend-mode: normal;

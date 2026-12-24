@@ -25,6 +25,18 @@
         document.documentElement.classList.add('brand-seen');
       }
     } catch (e) { /* private mode / storage disabled — fall through to first-visit animation */ }
+    // The browser is blending the previous page into this one: hold the content
+    // back until the old page has faded (html.page-blend in _custom.scss).
+    addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition) return;
+      var main = document.querySelector('.container[role="main"]');
+      if (document.readyState === 'complete' && main && main.animate) {
+        // Back/forward to a page kept in memory: its CSS animation is long over.
+        main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 120, easing: 'ease-out', fill: 'backwards' });
+      } else {
+        document.documentElement.classList.add('page-blend');
+      }
+    });
     // After DOM parse, refresh the brand-seen flag to reflect THIS page.
     // Home page has no .navbar-brand → clear it so the next non-home
     // navigation animates again.
