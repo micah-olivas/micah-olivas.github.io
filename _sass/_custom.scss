@@ -32,7 +32,7 @@ body > .container[role="main"],
 // immediately at its normal resting style on internal nav. Main content
 // still animates each page load so there's a sense of transition.
 html.nav-seen #navbar {
-  opacity: 0.95;
+  opacity: 1;
   filter: none;
 }
 
@@ -91,10 +91,8 @@ html:active-view-transition-type(page)::view-transition-new(root) {
   to { opacity: 0; }
 }
 
-// Navbar gets its own keyframe so we can land at al-folio's default 0.95
-// opacity (which combines with backdrop-blur to create the frosted-glass
-// look). animation-fill-mode: forwards holds the end state, so if we used
-// page-focus (end opacity: 1) we'd lose the frosting.
+// Navbar entrance on the first page of a visit. It ends fully solid: the page
+// scrolls beneath it, and anything less lets text show through the menu.
 body.page-loaded #navbar {
   animation: nav-focus 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
@@ -123,7 +121,7 @@ html.nav-seen body.page-loaded #navbar {
     filter: blur(6px);
   }
   to {
-    opacity: 0.95;
+    opacity: 1;
     filter: blur(0);
   }
 }
@@ -155,7 +153,6 @@ body.page-loaded:has(.cv-pages) > .container[role="main"] {
   body.page-loaded > .container[role="main"] {
     animation: page-fade-in 0.15s linear forwards;
   }
-  // Navbar-specific quick fade that ends at 0.95, same reason as above.
   body.page-loaded #navbar {
     animation: nav-fade-in 0.15s linear forwards;
   }
@@ -163,7 +160,7 @@ body.page-loaded:has(.cv-pages) > .container[role="main"] {
 
 @keyframes nav-fade-in {
   from { opacity: 0; }
-  to { opacity: 0.95; }
+  to { opacity: 1; }
 }
 
 // Ensure bold text works properly

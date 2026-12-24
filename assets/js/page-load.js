@@ -4,8 +4,7 @@
 //   2. Web fonts ready (any swap must happen before the reveal)
 //   3. Eager above-the-fold images decoded (so raster pops don't land mid-fade)
 // We also size body.padding-top to the actual navbar height BEFORE revealing,
-// so the al-folio progress bar's late (window.onload) padding override no
-// longer causes a visible shift under the fade.
+// so nothing shifts under the fade.
 // Capped at 600ms so slow networks don't block the reveal indefinitely, and a
 // 1500ms safety net guarantees we always reveal.
 
