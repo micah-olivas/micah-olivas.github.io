@@ -1,6 +1,6 @@
 // Prefetch internal destinations on hover/touchstart so navigation feels
 // instant. The browser loads the target HTML into the HTTP cache before
-// the click fires — by the time page-exit's fade-out finishes, the new
+// the click fires — by the time the click lands, the new
 // page is already sitting in cache waiting to parse.
 //
 // Scope: same-origin HTML pages only. Skips hashes, downloads, explicit
@@ -34,12 +34,28 @@
     if (!shouldPrefetch(a)) return;
     var url = new URL(a.href, location.href).href;
     prefetched.add(url);
+    download(url);
+  }
+
+  // Safari ignores <link rel="prefetch">, so there a plain low-priority fetch
+  // puts the page in the HTTP cache instead (GitHub Pages lets it be reused for
+  // 10 minutes), and the tap that follows loads from there.
+  var hint = document.createElement('link');
+  var canHint = !!(hint.relList && hint.relList.supports && hint.relList.supports('prefetch'));
+
+  function download(url) {
+    if (!canHint) {
+      fetch(url, { priority: 'low', credentials: 'same-origin' })
+        .then(function (r) { return r.arrayBuffer(); })
+        .catch(function () { /* the real navigation will try again */ });
+      return;
+    }
     var link = document.createElement('link');
     link.rel = 'prefetch';
     link.href = url;
     // `as=document` helps browsers pick the right cache partition so the
     // subsequent navigation actually uses the prefetched response.
-    link.as = 'document';
+    if (/\/$|\.html$/.test(url)) link.as = 'document';
     document.head.appendChild(link);
   }
 
@@ -83,6 +99,18 @@
     });
   }, { rootMargin: '200px' });
 
+  // The CV page also needs the PDF viewer and the PDF. Get them once this page
+  // has gone quiet, so the CV draws right away.
+  var cvFiles = (document.currentScript && document.currentScript.getAttribute('data-cv-files')) || '';
+  function warmCv() {
+    if (document.querySelector('.cv-pages')) return;
+    try {
+      if (sessionStorage.getItem('cv-warm')) return;
+      sessionStorage.setItem('cv-warm', '1');
+    } catch (e) {}
+    cvFiles.split(/\s+/).filter(Boolean).forEach(function (f) { fetch(f, { priority: 'low' }).then(function (r) { return r.arrayBuffer(); }).catch(function () {}); });
+  }
+
   function observeLinks() {
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {
@@ -92,9 +120,10 @@
 
   // Wait for the page to finish loading before starting — the initial
   // render + its own asset fetches get priority.
-  if (document.readyState === 'complete') {
+  function start() {
     idle(observeLinks);
-  } else {
-    window.addEventListener('load', function () { idle(observeLinks); }, { once: true });
+    setTimeout(warmCv, 1500);
   }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 })();

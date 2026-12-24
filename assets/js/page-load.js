@@ -16,7 +16,10 @@
     var nav = document.getElementById('navbar');
     if (!nav) return;
     var h = nav.getBoundingClientRect().height;
-    if (h > 0) document.body.style.paddingTop = h + 'px';
+    if (h > 0) {
+      document.body.style.paddingTop = h + 'px';
+      try { sessionStorage.setItem('nav-h:' + (innerWidth <= 576), h + 'px'); } catch (e) {}
+    }
   }
 
   function showPage() {
@@ -87,19 +90,24 @@
     }));
   }
 
+  // Later pages in a visit show as soon as they paint: no waiting for fonts or
+  // images, no fade (CSS: html.nav-seen). The browser cross-fades between pages
+  // itself where it can (@view-transition in _custom.scss).
+  if (document.documentElement.classList.contains('nav-seen')) {
+    revealed = true;
+    whenParsed(function () {
+      syncBodyPaddingToNavbar();
+      document.body.classList.add('page-loaded');
+    });
+    window.addEventListener('resize', syncBodyPaddingToNavbar);
+    return;
+  }
+
   whenParsed(function () {
     var fontsReady = (document.fonts && document.fonts.ready)
       ? document.fonts.ready
       : Promise.resolve();
-    // In-session navigations almost always have fonts/images cached, so
-    // waiting a full 600ms before revealing makes transitions feel slow.
-    // A tighter 300ms cap for subsequent visits still catches the
-    // common case (everything cached → resolves ~immediately) without
-    // blocking when a slow asset would otherwise drag the cap out. First
-    // visit keeps the longer window so late fonts don't cause a shift
-    // under the reveal.
-    var isFirstVisit = !document.documentElement.classList.contains('nav-seen');
-    var cap = new Promise(function (r) { setTimeout(r, isFirstVisit ? 600 : 300); });
+    var cap = new Promise(function (r) { setTimeout(r, 600); });
     Promise.race([
       Promise.all([fontsReady, eagerImagesReady()]),
       cap,

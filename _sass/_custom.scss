@@ -46,25 +46,30 @@ body.page-loaded > .container[role="main"] {
   animation: page-focus 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
-// Subsequent in-session navigations feel clunky if they use the full
-// first-visit cinematic timing — the fade layers on top of the exit
-// fade and network, so the total transition reads as slow. Tighten it
-// for every load after the first: faster fade, softer blur so the
-// keyframe doesn't need to travel as far. Pairs with the 0.14s exit
-// so the pair feels balanced.
-html.nav-seen body.page-loaded > .container[role="main"] {
-  animation: page-focus-quick 0.18s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+// Later pages in the same visit are visible from their first paint: no hidden
+// state, no fade-in. Holding them back made every tap feel slow on phones.
+html.nav-seen body > .container[role="main"] {
+  opacity: 1 !important;
+  filter: none !important;
+  animation: none !important;
+}
+html.nav-seen body.fixed-top-nav {
+  padding-top: var(--nav-h, 56px); // see head.liquid
 }
 
-@keyframes page-focus-quick {
-  from {
-    opacity: 0;
-    filter: blur(4px);
+// Between pages the browser keeps the old page up until the new one is ready,
+// then blends them briefly, so there's never a blank moment. Browsers without
+// this just switch.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: page;
   }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
+}
+html:active-view-transition-type(page)::view-transition-old(root),
+html:active-view-transition-type(page)::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
 }
 
 // Navbar gets its own keyframe so we can land at al-folio's default 0.95
@@ -122,11 +127,6 @@ body.page-loaded:has(.cv-pages) > .container[role="main"] {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-
-// Page exit animation (the reverse of page-focus) lives in page-exit.js as a
-// Web Animation, not here: a CSS rule on <main> loses to the in-session
-// entrance rule's specificity and to the inline `animation: none` page-load.js
-// leaves once the entrance settles, so a class-based exit never ran.
 
 @media (prefers-reduced-motion: reduce) {
   body > .container[role="main"],
@@ -1859,31 +1859,6 @@ html[data-theme='dark'] .navbar.navbar-light .navbar-brand {
 // script when sessionStorage says the previous page had a brand.
 html.brand-seen .navbar.navbar-light .navbar-brand {
   animation: none;
-}
-
-// Navigating TO the home page: fade the brand out in sync with the main
-// content fade so it doesn't snap away when the new page lands. Only
-// applied when page-exit.js confirms the destination has no brand.
-body.brand-exiting .navbar.navbar-light .navbar-brand {
-  animation: nav-brand-out 0.22s cubic-bezier(0.4, 0.0, 1, 1) forwards;
-}
-
-@keyframes nav-brand-out {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.brand-exiting .navbar.navbar-light .navbar-brand {
-    animation: none;
-    opacity: 0;
-  }
 }
 
 @keyframes nav-brand-in {

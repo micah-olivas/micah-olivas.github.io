@@ -60,17 +60,26 @@ updated_from: /assets/pdf/CV.pdf
     });
   }
 
-  async function render() {
-    const myToken = ++renderToken;
-    if (!pdfjsLib) {
+  // Load the viewer and the PDF once, however many times render() is called.
+  let loading = null;
+  function load() {
+    return (loading ||= (async () => {
       pdfjsLib = await import(PDFJS + '/pdf.min.mjs');
       pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + '/pdf.worker.min.mjs';
-    }
-    if (!pdfDoc) pdfDoc = await pdfjsLib.getDocument(url).promise;
+      pdfDoc = await pdfjsLib.getDocument(url).promise;
+    })());
+  }
+
+  async function render() {
+    await load();
 
     const containerWidth = container.clientWidth;
     if (containerWidth === lastWidth) return;
     lastWidth = containerWidth;
+    // Take over from any earlier render only now that this one will really draw.
+    // (Phones fire resize while the address bar slides; claiming the token
+    // before the width check cancelled the first render and drew nothing.)
+    const myToken = ++renderToken;
 
     // Oversample 3x for crisp text/lines, even on non-retina displays.
     const dpr = Math.max(window.devicePixelRatio || 1, 2) * 1.5;
@@ -157,6 +166,7 @@ updated_from: /assets/pdf/CV.pdf
         skeletonDismissed = true;
         await dismissSkeleton();
         if (myToken !== renderToken) return;
+        container.querySelectorAll('.cv-page-wrap').forEach(old => old.remove()); // redraw after rotation
       }
 
       // Reveal this page: remove the opacity hold so cv-page-appear runs.

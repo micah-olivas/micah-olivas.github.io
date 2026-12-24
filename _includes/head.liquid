@@ -9,6 +9,10 @@
     try {
       if (sessionStorage.getItem('nav-seen')) {
         document.documentElement.classList.add('nav-seen');
+        // Navbar height measured on the previous page, so this one is laid
+        // out correctly from its first paint (saved by page-load.js).
+        var navH = sessionStorage.getItem('nav-h:' + (innerWidth <= 576));
+        if (navH) document.documentElement.style.setProperty('--nav-h', navH);
       } else {
         sessionStorage.setItem('nav-seen', '1');
       }
@@ -97,9 +101,12 @@
   </style>
 </noscript>
 <!-- Prefetch internal links on hover/touch — navigation uses cached HTML -->
-<script defer src="{{ '/assets/js/prefetch.js' | relative_url | bust_file_cache }}"></script>
-<!-- Page exit animation (intercepts internal link clicks, runs the reverse fade) -->
-<script defer src="{{ '/assets/js/page-exit.js' | relative_url | bust_file_cache }}"></script>
+{% assign pdfjs = '/assets/js/pdfjs-4.7.76/' | relative_url %}
+<script
+  defer
+  src="{{ '/assets/js/prefetch.js' | relative_url | bust_file_cache }}"
+  data-cv-files="{{ pdfjs }}pdf.min.mjs {{ pdfjs }}pdf.worker.min.mjs {{ '/assets/pdf/CV.pdf' | relative_url }}"
+></script>
 
 <!-- Code Syntax Highlighting -->
 <link
