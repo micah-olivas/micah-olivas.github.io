@@ -49,15 +49,15 @@ let applyThemeWithTransition = (animate) => {
   let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // iPhone Safari paints the strip behind the clock from the fixed navbar's
-  // color. Touch devices switch without the fade, which would cover the navbar
-  // with a snapshot of the old theme while Safari is reading it.
+  // color. A view transition would cover the navbar with a snapshot while
+  // Safari is reading it, so touch devices fade the real colors instead.
   let touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   if (!animate || reduceMotion) {
     applyTheme();
   } else if (touch) {
+    fadeColors();
     applyTheme();
-    resampleBrowserBar();
   } else if (document.startViewTransition) {
     document.startViewTransition(() => applyTheme());
   } else {
@@ -133,16 +133,27 @@ let applyTheme = () => {
   }
 };
 
-// Move the fixed navbar by a hair for a moment, so Safari looks at its color again.
-let resampleBrowserBar = () => {
+// Fade the palette (html.theme-fade in _custom.scss). Meanwhile shift the fixed
+// navbar by a fraction too small to see on every frame: the layout change makes
+// Safari look at its color again, so the strip behind the clock keeps up.
+let fadeTimer = 0;
+let fadeColors = () => {
+  let root = document.documentElement;
   let nav = document.getElementById("navbar");
-  if (!nav) return;
-  requestAnimationFrame(() => {
-    nav.style.top = "-1px";
-    setTimeout(() => {
-      nav.style.top = "";
-    }, 60);
-  });
+  let start = performance.now();
+  let run = ++fadeTimer;
+  let odd = false;
+  root.classList.add("theme-fade");
+  void root.offsetWidth; // start from the current colors
+  let tick = () => {
+    if (run !== fadeTimer) return; // switched again mid-fade
+    let done = performance.now() - start > 400;
+    odd = !odd;
+    if (nav) nav.style.top = done || !odd ? "" : "-0.02px";
+    if (done) root.classList.remove("theme-fade");
+    else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 };
 
 // Tint the browser's own bars (e.g. behind the phone's clock) to match the page.

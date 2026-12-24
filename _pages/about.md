@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: home # menu name; the "about" heading over the bio is in _layouts/about.liquid
 permalink: /
 subtitle:
 

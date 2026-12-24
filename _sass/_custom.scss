@@ -46,30 +46,45 @@ body.page-loaded > .container[role="main"] {
   animation: page-focus 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
-// Later pages in the same visit are visible from their first paint: no hidden
-// state, no fade-in. Holding them back made every tap feel slow on phones.
+// Later pages in the same visit: the content fades in from its first paint. It's
+// pure CSS and waits for nothing, so it softens the change without delaying it.
 html.nav-seen body > .container[role="main"] {
-  opacity: 1 !important;
+  opacity: 1;
   filter: none !important;
-  animation: none !important;
+  animation: page-arrive 0.34s cubic-bezier(0.25, 0.5, 0.4, 1) !important;
+}
+@keyframes page-arrive {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.nav-seen body > .container[role="main"] {
+    animation: none !important;
+  }
 }
 html.nav-seen body.fixed-top-nav {
   padding-top: var(--nav-h, 56px); // see head.liquid
 }
 
-// Between pages the browser keeps the old page up until the new one is ready,
-// then blends them briefly, so there's never a blank moment. Browsers without
-// this just switch.
+// Where the browser can, it keeps the old page up until the new one is ready, so
+// there's no blank moment. The old page then fades away on top while the new
+// one's content fades in underneath (page-arrive); the navbar just stays put.
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
     types: page;
   }
 }
-html:active-view-transition-type(page)::view-transition-old(root),
+html:active-view-transition-type(page)::view-transition-old(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation: page-leave 0.16s ease-out both;
+}
 html:active-view-transition-type(page)::view-transition-new(root) {
-  animation-duration: 200ms;
-  animation-timing-function: ease-out;
+  mix-blend-mode: normal;
+  animation: none;
+}
+@keyframes page-leave {
+  to { opacity: 0; }
 }
 
 // Navbar gets its own keyframe so we can land at al-folio's default 0.95
@@ -2398,4 +2413,54 @@ html[data-theme] .bibliography .author a {
 // The canvas behind everything, which phones show past the edges of the page.
 html {
   background-color: var(--em-bg);
+}
+
+// --- Light/dark fade on touch devices ---------------------------------------
+// Registering the palette as colors lets the browser animate the variables
+// themselves, so everything drawn from them moves through the same shades
+// together, including the navbar that Safari matches the strip behind the
+// clock to. theme.js adds .theme-fade for the length of the switch.
+@property --em-bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-surface { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-surface-strong { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-news-bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-text { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-text-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-text-muted { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-divider { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-divider-strong { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-accent { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --em-accent-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --link-work { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --link-work-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --link-person { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+html.theme-fade {
+  transition: --em-bg 0.26s ease,
+    --em-surface 0.26s ease,
+    --em-surface-strong 0.26s ease,
+    --em-news-bg 0.26s ease,
+    --em-text 0.26s ease,
+    --em-text-soft 0.26s ease,
+    --em-text-muted 0.26s ease,
+    --em-divider 0.26s ease,
+    --em-divider-strong 0.26s ease,
+    --em-accent 0.26s ease,
+    --em-accent-soft 0.26s ease,
+    --link-work 0.26s ease,
+    --link-work-soft 0.26s ease,
+    --link-person 0.26s ease;
+}
+// Links and buttons have color transitions of their own, which would chase the
+// moving variables and trail behind.
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: none !important;
+}
+
+// Italic text leans into upright punctuation after it ("Biology!"), so give it
+// a hair of room.
+.news em {
+  padding-right: 0.17em;
 }
