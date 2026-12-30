@@ -180,6 +180,7 @@ kramdown:
 include: ["_pages", "_scripts"]
 exclude:
   - bin/
+  - figures/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile

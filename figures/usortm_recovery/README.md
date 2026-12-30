@@ -1,7 +1,6 @@
 # uSort-M recovery animation
 
-The source of the animated thumbnail on the uSort-M paper entry. This folder is
-kept for provenance and isn't published: `_config.yml` excludes `bin/`.
+The source of the animated thumbnail on the uSort-M paper entry.
 
 | File in `assets/img/publication_preview/` | What it is | Added in |
 | --- | --- | --- |
