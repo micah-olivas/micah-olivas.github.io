@@ -2156,8 +2156,10 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 // a compact strip above it, so the whole intro fits on the first screen.
 .about-intro {
   display: grid;
-  grid-template-columns: 208px minmax(0, 1fr);
-  column-gap: 2.25rem;
+  // The card grows with its text, so a browser's minimum text size (which can
+  // enlarge the email a lot) never pushes the address out of it.
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 2rem;
   align-items: start;
   margin-top: 1rem;
 
@@ -2174,14 +2176,14 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 }
 
 .profile-card {
-  padding: 1.1rem 1rem 0.95rem;
+  padding: 0.95rem 0.95rem 0.8rem;
   background-color: var(--em-surface);
   border: 1px solid var(--em-divider);
   border-radius: 12px;
   text-align: center;
 
   figure {
-    width: 160px; // same width as the text block below
+    width: 136px;
     margin: 0 auto 0.8rem !important;
   }
   img {
@@ -2196,6 +2198,8 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
 // too so both edges line up; on wider screens they group in the center.
 .profile-card-text {
   width: fit-content;
+  max-width: 100%;
+  min-width: 0;
   margin: 0 auto;
 }
 
@@ -2260,6 +2264,7 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.4;
+  overflow-wrap: anywhere;
   text-align: center;
   text-decoration: none;
 
@@ -2268,6 +2273,17 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
       background-color: var(--em-accent-soft);
       text-decoration: underline;
     }
+  }
+}
+
+// Beside the bio, type is a step smaller so the card stays slim.
+@media (min-width: 701px) {
+  .profile-card-name {
+    font-size: 1.5rem !important;
+  }
+  .post article a.profile-card-email {
+    padding: 0.18rem 0.4rem;
+    font-size: 0.73rem;
   }
 }
 
@@ -2353,6 +2369,14 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
       position: absolute;
       inset: -12px 0 0;
     }
+  }
+}
+
+// Smallest phones: leave room for the name.
+@media (max-width: 350px) {
+  .profile-card figure {
+    width: 78px;
+    height: 78px;
   }
 }
 

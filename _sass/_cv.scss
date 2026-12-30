@@ -116,11 +116,29 @@ a.cv-link {
   position: absolute;
   pointer-events: auto;
   background: transparent;
-  border-radius: 2px;
-  transition: background-color 0.15s ease;
 
-  &:hover {
-    background: rgba(100, 149, 237, 0.18);
+  // The highlight is a little bigger than the link's own box, which hugs the
+  // letters and would cut into the tall ones.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -2px -4px;
+    border-radius: 4px;
+    background-color: var(--em-accent);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 0.12;
+    }
+  }
+  &:focus-visible {
+    outline: none;
+    &::after {
+      opacity: 0.2;
+    }
   }
 }
 
@@ -497,22 +515,36 @@ html[data-theme='dark'] {
     background: rgba(100, 149, 237, 0.5);
   }
 
-  // Link hover: slightly brighter tint on dark.
-  a.cv-link:hover {
-    background: rgba(100, 149, 237, 0.28);
+  // Inverting the PDF's pure blue links gives a purple that matches nothing
+  // else. This recolors just the letters to the site's link blue: "color"
+  // blending keeps the lightness beneath, so the black page stays black.
+  a.cv-link::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background-color: var(--em-accent);
+    mix-blend-mode: color;
+  }
+  @media (hover: hover) {
+    a.cv-link:hover::after {
+      opacity: 0.17;
+    }
   }
 }
 
 /* Dark-mode hint: the CV is a white PDF, so suggest light mode */
 // Scoped to beat the site-wide `p { font-size: 1rem !important }`.
+// It keeps its place in light mode too, just unseen, so the CV doesn't jump when
+// the theme changes.
 .post article p.cv-dark-note {
-  display: none;
-  margin: 0 0 0.6rem !important;
+  visibility: hidden;
+  margin: -0.35rem 0 0.45rem !important;
   text-align: left;
   font-size: 0.8rem !important;
+  line-height: 1.4 !important;
   color: var(--global-text-color-light);
 }
 
 html[data-theme='dark'] .post article p.cv-dark-note {
-  display: block;
+  visibility: visible;
 }
