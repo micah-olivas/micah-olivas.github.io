@@ -2271,6 +2271,33 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
   }
 }
 
+// Beside the bio, the card is exactly as tall as the about section, heading
+// included. The photo takes up the slack, so it follows the text's length.
+@media (min-width: 701px) {
+  .about-intro {
+    align-items: stretch;
+  }
+  .profile-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    figure {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 130px;
+      max-height: 230px; // past this it crops in too far on the face
+    }
+    img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: 49% 40%;
+    }
+  }
+}
+
 @media (max-width: 700px) {
   .about-intro {
     grid-template-columns: minmax(0, 1fr);
