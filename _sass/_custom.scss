@@ -2298,6 +2298,7 @@ html[data-theme='dark'] .bibliography .links .btn:hover {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
+    max-height: 370px; // enlarged text makes the bio far taller; don't stretch to that
   }
 }
 
