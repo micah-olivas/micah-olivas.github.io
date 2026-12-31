@@ -2440,8 +2440,28 @@ html[data-theme='dark'] {
   --link-work-soft: rgba(143, 207, 193, 0.13);
   --link-person: #d3abd9;
 }
+// Links to my own work also get a soft tint, the same teal their target glows
+// on arrival. The margin takes back part of the padding, so the words around them
+// stay close to normal spacing, and each line of a wrapped link gets its own box.
 html[data-theme] .about-intro a.link-work {
   color: var(--link-work) !important;
+  margin: 0 -0.1em;
+  padding: 0.08em 0.28em 0.1em;
+  border-radius: 5px;
+  background-color: color-mix(in srgb, var(--link-work) 11%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in srgb, var(--link-work) 20%, transparent);
+    }
+  }
+  &:active {
+    background-color: color-mix(in srgb, var(--link-work) 24%, transparent);
+  }
 }
 html[data-theme] .about-intro a.link-person,
 html[data-theme] .bibliography .author a {
